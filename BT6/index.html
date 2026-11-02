@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Immersive Experience - Thiết kế trải nghiệm tương tác trực quan cao cấp với Custom Cursor, Parallax đa tầng và Magnetic Elements">
+  <title>AURA // Interactive Immersive Experience</title>
+
+  <!-- Google Fonts: Syne & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="immersive-body">
+
+  <!-- ==========================================
+       CUSTOM CURSOR & FOLLOWER TRAIL (DESKTOP)
+       ========================================== -->
+  <div id="cursor-container" aria-hidden="true">
+    <!-- Điểm tâm (Lead dot) -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <!-- Vòng tròn chính (Follower ring) -->
+    <div class="cursor-ring" id="cursor-ring"></div>
+    <!-- Đuôi sao băng (Trail dots - Điểm 9-10) -->
+    <div class="cursor-trail" id="trail-1"></div>
+    <div class="cursor-trail" id="trail-2"></div>
+    <div class="cursor-trail" id="trail-3"></div>
+    <div class="cursor-trail" id="trail-4"></div>
+  </div>
+
+  <!-- HUD Control: FPS & Accessibility Switch -->
+  <aside class="hud-panel" aria-label="Bảng điều khiển tiếp cận và hiệu năng">
+    <div class="hud-item fps-badge">
+      <span class="hud-dot"></span>
+      <span id="fps-counter">60</span> FPS
+    </div>
+    <button id="toggle-motion-btn" class="hud-item toggle-motion" title="Chuyển đổi chế độ tiết kiệm chuyển động" aria-pressed="false">
+      <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+        <path d="M2 12h20"></path>
+      </svg>
+      <span id="motion-mode-text">Motion: ON</span>
+    </button>
+  </aside>
+
+  <!-- ==========================================
+       HEADER & NAVIGATION (SMOOTH SCROLL)
+       ========================================== -->
+  <header class="site-header" id="header">
+    <div class="header-inner container">
+      <a href="#hero" class="brand-logo magnetic-target" data-magnetic-strength="0.25">
+        <span class="brand-glyph">✦</span>
+        <span class="brand-name">AURA<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Thanh điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link magnetic-target" data-magnetic-strength="0.2">Trang đầu</a></li>
+          <li><a href="#quotes" class="nav-link magnetic-target" data-magnetic-strength="0.2">Triết lý</a></li>
+          <li><a href="#interactive" class="nav-link magnetic-target" data-magnetic-strength="0.2">Tương tác</a></li>
+          <li><a href="#tech-specs" class="nav-link magnetic-target" data-magnetic-strength="0.2">Kỹ thuật</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#interactive" class="btn btn-outline btn-sm magnetic-btn" data-magnetic-strength="0.35">
+          <span class="btn-text">Trải nghiệm ngay</span>
+          <span class="btn-icon">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==========================================
+         HERO SECTION (MULTI-LAYER PARALLAX)
+         ========================================== -->
+    <section class="hero-section" id="hero">
+      <!-- Parallax background layers -->
+      <div class="parallax-wrapper" aria-hidden="true">
+        <div class="parallax-layer layer-bg" data-speed="0.12"></div>
+        <div class="parallax-layer layer-grid" data-speed="0.25"></div>
+        <div class="parallax-layer layer-glow-1" data-speed="0.35"></div>
+        <div class="parallax-layer layer-glow-2" data-speed="0.5"></div>
+        <div class="parallax-layer layer-geometry" data-speed="0.65">
+          <div class="geo-circle geo-circle-1"></div>
+          <div class="geo-circle geo-circle-2"></div>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal-item">
+          <span class="badge-pulse"></span>
+          <span>Next-Gen Micro-Interactions</span>
+        </div>
+
+        <h1 class="hero-title reveal-item">
+          Đắm chìm vào <br>
+          <span class="gradient-text">Không gian số sống động</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-item">
+          Kết hợp toán học LERP mượt mà, kỹ thuật Render 60 FPS tối ưu GPU, và các vi tương tác nam châm Magnetic Buttons định chuẩn trải nghiệm người dùng tương lai.
+        </p>
+
+        <div class="hero-cta-group reveal-item">
+          <button class="btn btn-primary btn-lg magnetic-btn" data-magnetic-strength="0.45" id="explore-btn">
+            <span class="btn-text">Khám phá chuyển động</span>
+            <span class="btn-glow"></span>
+          </button>
+          <a href="#quotes" class="btn btn-secondary btn-lg magnetic-btn" data-magnetic-strength="0.35">
+            <span class="btn-text">Đọc 5 triết lý</span>
+            <span class="btn-icon">↓</span>
+          </a>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span class="mouse-icon">
+            <span class="mouse-wheel"></span>
+          </span>
+          <span class="indicator-text">Cuộn để cảm nhận chiều sâu Parallax</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: 5 TRIẾT LÝ SÁNG TẠO & CÔNG NGHỆ
+         (TYPOGRAPHY SCROLL REVEAL THEO TỪNG CHỮ)
+         ========================================== -->
+    <section class="quotes-section section-padding" id="quotes">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Typography Kinetic Reveal</span>
+          <h2 class="section-title">Năm Tuyên Ngôn Sáng Tạo & Công Nghệ</h2>
+          <p class="section-desc">Mỗi câu nói dưới 10 từ, xuất hiện uyển chuyển theo nhịp cuộn của thị giác.</p>
+        </div>
+
+        <div class="quotes-grid">
+          <!-- Câu 1 -->
+          <article class="quote-card magnetic-target" data-magnetic-strength="0.15">
+            <span class="quote-number">01</span>
+            <h3 class="quote-text text-reveal" data-reveal="words">
+              Sáng tạo mở lối, công nghệ định hình tương lai.
+            </h3>
+            <div class="quote-meta">
+              <span class="meta-tag">Visionary</span>
+              <span class="word-count">8 từ</span>
+            </div>
+          </article>
+
+          <!-- Câu 2 -->
+          <article class="quote-card magnetic-target" data-magnetic-strength="0.15">
+            <span class="quote-number">02</span>
+            <h3 class="quote-text text-reveal" data-reveal="words">
+              Ý tưởng vô hạn vượt qua mọi giới hạn mã nguồn.
+            </h3>
+            <div class="quote-meta">
+              <span class="meta-tag">Architecture</span>
+              <span class="word-count">9 từ</span>
+            </div>
+          </article>
+
+          <!-- Câu 3 -->
+          <article class="quote-card magnetic-target" data-magnetic-strength="0.15">
+            <span class="quote-number">03</span>
+            <h3 class="quote-text text-reveal" data-reveal="words">
+              Nghệ thuật tương tác đánh thức trực giác con người.
+            </h3>
+            <div class="quote-meta">
+              <span class="meta-tag">HCI & UX</span>
+              <span class="word-count">8 từ</span>
+            </div>
+          </article>
+
+          <!-- Câu 4 -->
+          <article class="quote-card magnetic-target" data-magnetic-strength="0.15">
+            <span class="quote-number">04</span>
+            <h3 class="quote-text text-reveal" data-reveal="words">
+              Đơn giản là đỉnh cao của sự tinh tế.
+            </h3>
+            <div class="quote-meta">
+              <span class="meta-tag">Design System</span>
+              <span class="word-count">8 từ</span>
+            </div>
+          </article>
+
+          <!-- Câu 5 (Full Width Featured) -->
+          <article class="quote-card quote-featured magnetic-target" data-magnetic-strength="0.12">
+            <span class="quote-number">05</span>
+            <h3 class="quote-text text-reveal" data-reveal="words">
+              Chuyển động mượt mà kết nối cảm xúc người dùng.
+            </h3>
+            <div class="quote-meta">
+              <span class="meta-tag">Emotion Design</span>
+              <span class="word-count">8 từ</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3: MAGNETIC INTERACTIVE LAB
+         (HIỆU ỨNG TƯƠNG TÁC KHỐI & NAM CHÂM)
+         ========================================== -->
+    <section class="interactive-section section-padding" id="interactive">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Micro-Interactions</span>
+          <h2 class="section-title">Thử Nghiệm Lực Hút Nam Châm</h2>
+          <p class="section-desc">Di chuột vào bán kính <code class="code-inline">100px</code> quanh các nút bấm để cảm nhận hiệu ứng Fitts' Law hỗ trợ điều hướng.</p>
+        </div>
+
+        <div class="interactive-playground">
+          <div class="playground-card">
+            <h4 class="card-title">Magnetic Buttons Cluster</h4>
+            <p class="card-desc">Các mức lực hút khác nhau (Strength: 0.35 – 0.60)</p>
+
+            <div class="buttons-cluster">
+              <!-- Nút nam châm 1 -->
+              <button class="magnetic-btn btn-round btn-cyan" data-magnetic-strength="0.45" aria-label="Tương tác nam châm Cyan">
+                <span class="btn-text">Gravity 45%</span>
+              </button>
+
+              <!-- Nút nam châm 2 -->
+              <button class="magnetic-btn btn-round btn-purple" data-magnetic-strength="0.6" aria-label="Tương tác nam châm Tím">
+                <span class="btn-text">Gravity 60%</span>
+              </button>
+
+              <!-- Nút nam châm 3 -->
+              <button class="magnetic-btn btn-round btn-amber" data-magnetic-strength="0.35" aria-label="Tương tác nam châm Vàng">
+                <span class="btn-text">Gravity 35%</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="playground-card">
+            <h4 class="card-title">Live Physics Telemetry</h4>
+            <p class="card-desc">Thông số toán học tọa độ tương tác thời gian thực</p>
+            <div class="telemetry-table">
+              <div class="telemetry-row">
+                <span class="tele-label">Tọa độ Chuột (X, Y):</span>
+                <span class="tele-value" id="tele-mouse">0px, 0px</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tele-label">Vị trí LERP Cursor:</span>
+                <span class="tele-value" id="tele-cursor">0px, 0px</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tele-label">Khoảng cách tới Nút gần nhất:</span>
+                <span class="tele-value" id="tele-dist">-- px</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tele-label">Trạng thái Lực hút:</span>
+                <span class="tele-value highlight" id="tele-status">Idle (Ngoài bán kính)</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tele-label">Màn hình cảm ứng (Mobile):</span>
+                <span class="tele-value" id="tele-touch">Không phát hiện</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: TECHNICAL SPECS & MATH EXPLAINED
+         (THUYẾT MINH TOÁN HỌC & ĐIỂM 9-10)
+         ========================================== -->
+    <section class="tech-section section-padding" id="tech-specs">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Architecture & Math</span>
+          <h2 class="section-title">Nguyên Lý Kỹ Thuật Đạt Chuẩn 60 FPS</h2>
+          <p class="section-desc">Giải thuật toán học và phương pháp kiến trúc tối ưu phần cứng GPU.</p>
+        </div>
+
+        <div class="specs-grid">
+          <!-- Thẻ 1: Toán học LERP -->
+          <div class="spec-card">
+            <div class="spec-icon">∫dx</div>
+            <h3 class="spec-title">1. Nội suy tuyến tính (LERP)</h3>
+            <p class="spec-body">
+              Công thức: <code class="code-block">curr += (target - curr) * factor</code>.
+              Hệ số mượt (smooth factor) được tinh chỉnh: <code>0.18</code> cho vòng chính và giảm dần từ <code>0.12</code> đến <code>0.03</code> cho 4 vòng đuôi sao băng.
+            </p>
+          </div>
+
+          <!-- Thẻ 2: Khoảng cách Euclid -->
+          <div class="spec-card">
+            <div class="spec-icon">√Δ²</div>
+            <h3 class="spec-title">2. Khoảng cách Euclid</h3>
+            <p class="spec-body">
+              Công thức: <code class="code-block">d = √(Δx² + Δy²)</code>.
+              Xác định bán kính kích hoạt nam châm <code class="code-inline">&lt; 100px</code>. Giúp nút tự hút về phía con trỏ mà không gây giật đột ngột.
+            </p>
+          </div>
+
+          <!-- Thẻ 3: GPU Compositing & RAF -->
+          <div class="spec-card">
+            <div class="spec-icon">⚡60</div>
+            <h3 class="spec-title">3. GPU Offloading & RAF</h3>
+            <p class="spec-body">
+              Tuyệt đối không dùng <code>setInterval</code>. Mọi tính toán diễn ra trong chu kỳ <code>requestAnimationFrame()</code> kết hợp <code>will-change: transform</code> và <code>translate3d</code> để render trên Compositor Thread.
+            </p>
+          </div>
+
+          <!-- Thẻ 4: WCAG & Mobile Handling -->
+          <div class="spec-card">
+            <div class="spec-icon">♿📱</div>
+            <h3 class="spec-title">4. Tiếp cận & Mobile (Điểm 9-10)</h3>
+            <p class="spec-body">
+              Tự động bắt <code>pointer: coarse</code> để ngắt cursor ảo và chuyển sang Touch Ripple. Lắng nghe <code>prefers-reduced-motion</code> để triệt tiêu các chuyển động mạnh theo chuẩn WCAG 2.2.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <span class="brand-glyph">✦</span>
+        <span class="footer-brand">AURA IMMERSIVE LAB</span>
+        <p class="footer-copy">Bản nộp thực hành Bài tập 6 — Thiết kế Trang Tương tác Đa tầng.</p>
+      </div>
+
+      <div class="footer-right">
+        <a href="#hero" class="back-to-top magnetic-target" data-magnetic-strength="0.3">
+          <span>Về đầu trang ↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+

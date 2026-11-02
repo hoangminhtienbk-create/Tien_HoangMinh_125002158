@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brand Style Explorer - Ứng dụng Brand Showcase với tính năng Dynamic Theme & Quản lý CSS Variables theo thời gian thực.">
+  <title>Brand Style Explorer | Dynamic Theme Engine</title>
+
+  <!-- Google Fonts for Dynamic Themes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 
+    - Nunito: Font tròn trịa (Eco Green Theme)
+    - Playfair Display: Font có chân cổ điển sang trọng (Luxury Gold Theme)
+    - Orbitron: Font tương lai Scifi (Cyberpunk Theme)
+    - Plus Jakarta Sans: Font công nghệ hiện đại (Modern Blue Theme)
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Orbitron:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= 1. THEME CONTROL TOOLBAR (CỐ ĐỊNH TRÊN TOP) ================= -->
+  <aside class="theme-toolbar-container" id="themeToolbar">
+    <div class="toolbar-wrapper">
+      <div class="toolbar-brand-meta">
+        <span class="toolbar-badge">THEME CONTROLLER</span>
+        <span class="active-theme-name" id="currentThemeLabel">Eco Green</span>
+      </div>
+
+      <!-- Khối nút chọn Preset Theme Thương Hiệu -->
+      <div class="theme-presets-group" role="radiogroup" aria-label="Chọn phong cách thương hiệu">
+        <!-- Theme 1: Eco Living -->
+        <button type="button" class="theme-preset-btn active" data-theme="eco" aria-label="Theme Xanh Thiên Nhiên" aria-checked="true">
+          <span class="theme-dot dot-eco"></span>
+          <span class="preset-title">Eco Living</span>
+        </button>
+
+        <!-- Theme 2: Luxury Gold -->
+        <button type="button" class="theme-preset-btn" data-theme="luxury" aria-label="Theme Hoàng Gia Sang Trọng" aria-checked="false">
+          <span class="theme-dot dot-luxury"></span>
+          <span class="preset-title">Luxury Gold</span>
+        </button>
+
+        <!-- Theme 3: Cyberpunk Neon -->
+        <button type="button" class="theme-preset-btn" data-theme="cyberpunk" aria-label="Theme Tương Lai Neon" aria-checked="false">
+          <span class="theme-dot dot-cyberpunk"></span>
+          <span class="preset-title">Cyberpunk</span>
+        </button>
+
+        <!-- Theme 4: Modern Tech -->
+        <button type="button" class="theme-preset-btn" data-theme="tech" aria-label="Theme Công Nghệ Hiện Đại" aria-checked="false">
+          <span class="theme-dot dot-tech"></span>
+          <span class="preset-title">Modern Tech</span>
+        </button>
+      </div>
+
+      <!-- Khối điều khiển mở rộng: Custom Color Picker & Dark/Light Switch -->
+      <div class="toolbar-actions">
+        <!-- Custom Color Picker (<input type="color">) -->
+        <div class="custom-color-picker-wrap" title="Chọn màu chủ đạo tùy biến">
+          <label for="customColorInput" class="picker-label">Custom Color:</label>
+          <div class="picker-input-container">
+            <input type="color" id="customColorInput" value="#10b981" aria-label="Tự chọn màu chủ đạo cho CSS Variable">
+            <span class="color-hex-tag" id="colorHexDisplay">#10B981</span>
+          </div>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Dark / Light Mode Switch Button -->
+        <button type="button" class="mode-toggle-btn" id="modeToggleBtn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển Dark / Light Mode">
+          <span class="mode-icon-sun" aria-hidden="true">☀️</span>
+          <span class="mode-switch-track">
+            <span class="mode-switch-thumb"></span>
+          </span>
+          <span class="mode-icon-moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= 2. SITE HEADER & NAVIGATION ================= -->
+  <header class="site-header">
+    <div class="content-container header-inner">
+      <a href="#" class="brand-logo" id="brandLogo">
+        <span class="logo-symbol" id="brandLogoSymbol">🌿</span>
+        <span class="logo-text" id="brandLogoText">VERDANT</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="#hero" class="nav-link active">Khám Phá</a></li>
+          <li><a href="#features" class="nav-link">Triết Lý</a></li>
+          <li><a href="#showcase" class="nav-link">Sản Phẩm</a></li>
+          <li><a href="#inspector" class="nav-link">CSS Inspector</a></li>
+        </ul>
+      </nav>
+
+      <a href="#showcase" class="btn-theme-primary header-cta" id="headerCtaBtn">Trải Nghiệm Ngay</a>
+    </div>
+  </header>
+
+  <!-- ================= 3. HERO BANNER THAY ĐỔI ĐỒNG BỘ THEO THEME ================= -->
+  <section class="hero-section" id="hero">
+    <div class="hero-media-wrapper">
+      <!-- Ảnh Banner thay đổi linh hoạt theo Theme -->
+      <img 
+        id="heroBannerImg" 
+        src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80" 
+        alt="Brand Showcase Hero Banner" 
+        class="hero-img"
+      >
+      <div class="hero-backdrop-overlay"></div>
+    </div>
+
+    <div class="content-container hero-content">
+      <div class="hero-tag-badge" id="heroBadge">PHONG CÁCH BẢO VỆ MÔI TRƯỜNG</div>
+      
+      <h1 class="hero-title" id="heroTitle">
+        Sống Xanh Tự Nhiên • Kiến Tạo Tương Lai Bền Vững
+      </h1>
+      
+      <p class="hero-description" id="heroDescription">
+        Đồng hành cùng hành trình bảo vệ hành tinh bằng các giải pháp sinh thái thuần tự nhiên, tuần hoàn và tôn vinh vẻ đẹp nguyên bản của mẹ thiên nhiên.
+      </p>
+
+      <div class="hero-actions-row">
+        <a href="#showcase" class="btn-theme-primary" id="heroPrimaryBtn">Khám Phá Bộ Sưu Tập</a>
+        <a href="#inspector" class="btn-theme-outline" id="heroSecondaryBtn">Xem CSS Variables</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. GIÁ TRỊ THƯƠNG HIỆU & TRIẾT LÝ THEO THEME ================= -->
+  <section class="features-section section-padding" id="features">
+    <div class="content-container">
+      <div class="section-heading-center">
+        <span class="sub-badge" id="featuresSubBadge">GIÁ TRỊ CỐT LÕI</span>
+        <h2 class="section-title" id="featuresTitle">Định Nghĩa Lại Trải Nghiệm Thương Hiệu</h2>
+        <p class="section-subtitle" id="featuresSubtitle">
+          Mỗi phong cách là một tuyên ngôn nghệ thuật, được phản ánh trọn vẹn qua hệ thống màu sắc và kiểu chữ độc bản.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature Card 1 -->
+        <article class="feature-card">
+          <div class="card-icon-bubble" id="cardIcon1">🍃</div>
+          <h3 class="card-title" id="cardTitle1">Vật Liệu Thuần Sinh Thái</h3>
+          <p class="card-desc" id="cardDesc1">100% nguồn gốc hữu cơ có thể phân hủy sinh học, không để lại dấu chân carbon.</p>
+        </article>
+
+        <!-- Feature Card 2 -->
+        <article class="feature-card">
+          <div class="card-icon-bubble" id="cardIcon2">💧</div>
+          <h3 class="card-title" id="cardTitle2">Tiết Kiệm Nguồn Nước</h3>
+          <p class="card-desc" id="cardDesc2">Quy trình sản xuất khép kín tái sử dụng 95% lượng nước tiêu thụ tự nhiên.</p>
+        </article>
+
+        <!-- Feature Card 3 -->
+        <article class="feature-card">
+          <div class="card-icon-bubble" id="cardIcon3">🌱</div>
+          <h3 class="card-title" id="cardTitle3">Tái Sinh Rừng Tự Nhiên</h3>
+          <p class="card-desc" id="cardDesc3">Mỗi đơn hàng đóng góp trồng 1 cây xanh bản địa tại các khu bảo tồn quốc gia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. SẢN PHẨM & SHOWCASE THỰC TẾ ================= -->
+  <section class="showcase-section section-padding" id="showcase">
+    <div class="content-container">
+      <div class="showcase-card">
+        <div class="showcase-image-box">
+          <img 
+            id="productImg" 
+            src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80" 
+            alt="Sản phẩm đặc trưng theo theme" 
+            class="product-image"
+          >
+          <span class="product-badge" id="productBadge">ECO SIGNATURE</span>
+        </div>
+
+        <div class="showcase-details">
+          <span class="sub-badge" id="productTag">BỘ SƯU TẬP GIỚI HẠN</span>
+          <h3 class="product-title" id="productTitle">Verdant Botanical Flask</h3>
+          <p class="product-desc" id="productDesc">
+            Bình giữ nhiệt sinh thái chế tác từ sợi tre ép chân không và thép không gỉ tái chế, đồng hành cùng bạn trên mọi nẻo đường sống xanh.
+          </p>
+
+          <div class="product-price-row">
+            <span class="product-price" id="productPrice">650.000 VNĐ</span>
+            <span class="stock-status">Đang có sẵn</span>
+          </div>
+
+          <div class="product-actions">
+            <button type="button" class="btn-theme-primary" onclick="alert('Đã thêm vào giỏ hàng thử nghiệm!');">
+              Đặt Mua Ngay
+            </button>
+            <button type="button" class="btn-theme-outline" onclick="alert('Đã lưu vào danh sách yêu thích!');">
+              Lưu Yêu Thích ♡
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. LIVE CSS VARIABLE INSPECTOR (CÔNG CỤ MINH BẠCH DÀNH CHO BÀI TẬP) ================= -->
+  <section class="inspector-section section-padding" id="inspector">
+    <div class="content-container">
+      <div class="section-heading-center">
+        <span class="sub-badge">DEBUG & MONITORING</span>
+        <h2 class="section-title">Trực Quan Hóa CSS Variables Theo Thời Gian Thực</h2>
+        <p class="section-subtitle">
+          Quan sát các biến CSS trong <code>:root</code> thay đổi động khi người dùng tương tác với thanh công cụ.
+        </p>
+      </div>
+
+      <div class="inspector-card">
+        <div class="inspector-header">
+          <div class="terminal-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="inspector-title">Active CSS Environment (:root)</span>
+          <span class="mode-state-tag" id="inspectorModeTag">MODE: LIGHT</span>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="inspector-item">
+            <span class="token-name">--primary-color</span>
+            <div class="token-val-wrap">
+              <span class="color-preview-box" id="pvPrimary"></span>
+              <code class="token-code" id="codePrimary">#10b981</code>
+            </div>
+          </div>
+
+          <div class="inspector-item">
+            <span class="token-name">--bg-color</span>
+            <div class="token-val-wrap">
+              <span class="color-preview-box" id="pvBg"></span>
+              <code class="token-code" id="codeBg">#f4fdf8</code>
+            </div>
+          </div>
+
+          <div class="inspector-item">
+            <span class="token-name">--card-bg</span>
+            <div class="token-val-wrap">
+              <span class="color-preview-box" id="pvCard"></span>
+              <code class="token-code" id="codeCard">#ffffff</code>
+            </div>
+          </div>
+
+          <div class="inspector-item">
+            <span class="token-name">--text-color</span>
+            <div class="token-val-wrap">
+              <span class="color-preview-box" id="pvText"></span>
+              <code class="token-code" id="codeText">#064e3b</code>
+            </div>
+          </div>
+
+          <div class="inspector-item full-width">
+            <span class="token-name">--font-heading</span>
+            <code class="token-code" id="codeFontHeading">'Nunito', sans-serif</code>
+          </div>
+
+          <div class="inspector-item full-width">
+            <span class="token-name">--font-main</span>
+            <code class="token-code" id="codeFontMain">'Nunito', sans-serif</code>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <span>💾 Trạng thái lưu trữ tại: <code>localStorage.getItem('brand_theme_config')</code></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="content-container footer-content">
+      <div class="footer-brand">
+        <span class="footer-logo" id="footerLogo">VERDANT ECO</span>
+        <p>Hệ thống Brand Style Explorer tích hợp Dynamic Theme Engine & CSS Variables theo tiêu chuẩn hiện đại.</p>
+      </div>
+      <div class="footer-copy">
+        <p>© 2026 Brand Showcase. Xây dựng hoàn chỉnh cho Bài tập 5 - CSS Variables & LocalStorage.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>

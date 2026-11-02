@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng ký tham dự AI Workshop 2026 - Tích hợp Google Sheets, QR Code Check-in và xác nhận tức thì.">
+  <title>AI Workshop 2026 | Đăng Ký Sự Kiện Trực Tuyến</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Background Ambient Glow -->
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+
+  <!-- Main Container -->
+  <div class="page-wrapper">
+    <main class="main-container">
+      
+      <!-- CỘT TRÁI: THÔNG TIN SỰ KIỆN (LANDING CONTENT) -->
+      <section class="event-info-section" aria-labelledby="event-title">
+        <div class="event-badge">
+          <span class="badge-dot"></span>
+          <span>SỰ KIỆN ĐẶC BIỆT • NĂM 2026</span>
+        </div>
+
+        <h1 id="event-title" class="event-headline">
+          Kiến Tạo Tương Lai Cùng <span class="text-highlight">Generative AI</span>
+        </h1>
+
+        <!-- 3 Dòng Lợi Ích (Content Marketing) -->
+        <div class="event-benefits">
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            </div>
+            <p><strong>Làm chủ thực chiến:</strong> Ứng dụng mô hình LLM, AI Agents và Multimodal vào tự động hóa công việc ngay trong phiên thực hành.</p>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <p><strong>Kết nối chuyên gia:</strong> Giao lưu trực tiếp với các Senior AI Engineers và Tech Leads từ các tập đoàn công nghệ hàng đầu.</p>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-2 5l9-11h-7l2-5l-9 11h7z"/></svg>
+            </div>
+            <p><strong>Bứt phá sự nghiệp:</strong> Nhận chứng chỉ độc quyền và cơ hội tuyển dụng trực tiếp vào các dự án AI triển vọng 2026.</p>
+          </div>
+        </div>
+
+        <!-- Meta Info (Thời gian, Địa điểm) -->
+        <div class="event-meta-card">
+          <div class="meta-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>08:30 - 12:00, Thứ Bảy, 15/11/2026</span>
+          </div>
+          <div class="meta-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Trung tâm Đổi Mới Sáng Tạo TechHub, Q.1, TP.HCM</span>
+          </div>
+        </div>
+
+        <!-- Đếm ngược chỗ ngồi thời gian thực (Giới hạn 50 vé) -->
+        <div class="seats-counter-card" id="seatsTracker" aria-live="polite">
+          <div class="seats-header">
+            <span class="seats-label">
+              <span class="live-pulse"></span> Tình trạng vé sự kiện
+            </span>
+            <span class="seats-number" id="seatsCountDisplay">Đang tải...</span>
+          </div>
+          <div class="seats-progress-bar">
+            <div class="seats-progress-fill" id="seatsProgressFill" style="width: 0%;"></div>
+          </div>
+          <div class="seats-footer">
+            <span id="seatsRemainingText">Còn trống: -- / 50 chỗ</span>
+            <span class="seats-limit-tag">Giới hạn 50 người</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: FORM ĐĂNG KÝ -->
+      <section class="form-wrapper-section" aria-labelledby="form-heading">
+        <div class="form-card">
+          <div class="form-header">
+            <h2 id="form-heading">Đăng Ký Tham Gia</h2>
+            <p>Vui lòng điền thông tin chính xác để nhận mã vé QR qua Email.</p>
+          </div>
+
+          <!-- Thông báo hết chỗ (Hiển thị khi đạt 50 người) -->
+          <div id="soldOutNotice" class="sold-out-banner" role="alert" style="display: none;">
+            <div class="sold-out-icon">⚠️</div>
+            <div class="sold-out-content">
+              <h3>Rất tiếc, sự kiện đã hết chỗ!</h3>
+              <p>Hệ thống đã ghi nhận đủ 50 lượt đăng ký hợp lệ. Cổng đăng ký hiện đã tạm đóng.</p>
+            </div>
+          </div>
+
+          <!-- Form chính -->
+          <form id="registrationForm" novalidate autocomplete="on">
+            
+            <!-- Trường: Họ và tên -->
+            <div class="form-group" id="group-fullName">
+              <label for="fullName" class="form-label">
+                Họ và tên <span class="required" aria-hidden="true">*</span>
+              </label>
+              <div class="input-container">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input 
+                  type="text" 
+                  id="fullName" 
+                  name="fullName" 
+                  class="form-input" 
+                  placeholder="Ví dụ: Nguyễn Văn An"
+                  autocomplete="name"
+                  aria-describedby="fullNameError"
+                  aria-invalid="false"
+                  required
+                >
+                <span class="status-icon" aria-hidden="true"></span>
+              </div>
+              <p class="error-message" id="fullNameError" role="alert"></p>
+            </div>
+
+            <!-- Trường: Địa chỉ Email -->
+            <div class="form-group" id="group-email">
+              <label for="email" class="form-label">
+                Địa chỉ Email <span class="required" aria-hidden="true">*</span>
+              </label>
+              <div class="input-container">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  class="form-input" 
+                  placeholder="Ví dụ: an.nguyen@gmail.com"
+                  autocomplete="email"
+                  aria-describedby="emailError"
+                  aria-invalid="false"
+                  required
+                >
+                <span class="status-icon" aria-hidden="true"></span>
+              </div>
+              <p class="error-message" id="emailError" role="alert"></p>
+            </div>
+
+            <!-- Trường: Số điện thoại -->
+            <div class="form-group" id="group-phone">
+              <label for="phone" class="form-label">
+                Số điện thoại <span class="required" aria-hidden="true">*</span>
+              </label>
+              <div class="input-container">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone" 
+                  class="form-input" 
+                  placeholder="Ví dụ: 0912345678 (10 số)"
+                  autocomplete="tel"
+                  maxlength="10"
+                  aria-describedby="phoneError"
+                  aria-invalid="false"
+                  required
+                >
+                <span class="status-icon" aria-hidden="true"></span>
+              </div>
+              <p class="error-message" id="phoneError" role="alert"></p>
+            </div>
+
+            <!-- Trường: Loại vé -->
+            <div class="form-group" id="group-ticketType">
+              <label for="ticketType" class="form-label">
+                Loại vé tham dự <span class="required" aria-hidden="true">*</span>
+              </label>
+              <div class="select-container">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                <select id="ticketType" name="ticketType" class="form-select" aria-describedby="ticketTypeError" required>
+                  <option value="" disabled selected>-- Vui lòng chọn loại vé --</option>
+                  <option value="VIP">Vé VIP (Hàng ghế đầu + Tiệc Networking AI)</option>
+                  <option value="Standard">Vé Tiêu Chuẩn (Toàn bộ phiên + Tài liệu)</option>
+                  <option value="Student">Vé Sinh Viên (Ưu đãi 50% có thẻ SV)</option>
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <p class="error-message" id="ticketTypeError" role="alert"></p>
+            </div>
+
+            <!-- Submit Button với Trạng thái Loading -->
+            <button type="submit" id="submitBtn" class="submit-button">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-text">Đăng Ký Tham Gia Ngay</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+
+            <!-- Ghi chú bảo mật & backend -->
+            <p class="form-privacy-note">
+              🔒 Dữ liệu được bảo mật và truyền mã hóa trực tiếp tới hệ thống quản lý Google Sheets.
+            </p>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL THÀNH CÔNG VỚI MÃ QR CHECK-IN -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="display: none;">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Đóng cửa sổ thông báo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="modal-icon-badge">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+
+      <h2 id="modalTitle" class="modal-title">Đăng Ký Thành Công!</h2>
+      <p class="modal-desc">
+        Chúc mừng <strong id="modalUserName">bạn</strong> đã giữ chỗ thành công tại sự kiện <strong>AI Workshop 2026</strong>.
+      </p>
+
+      <!-- THẺ E-TICKET CHECK-IN KÈM QR CODE -->
+      <div class="ticket-card" id="eTicketCard">
+        <div class="ticket-badge-top">E-TICKET CHECK-IN PASS</div>
+        <div class="ticket-body">
+          <div class="ticket-info">
+            <div class="ticket-row">
+              <span class="ticket-label">Người tham dự:</span>
+              <span class="ticket-value" id="ticketAttendee">Nguyễn Văn An</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-label">Số điện thoại:</span>
+              <span class="ticket-value" id="ticketPhone">0912345678</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-label">Loại vé:</span>
+              <span class="ticket-badge-type" id="ticketTypeBadge">Vé VIP</span>
+            </div>
+            <div class="ticket-row">
+              <span class="ticket-label">Mã vé:</span>
+              <span class="ticket-code" id="ticketCode">AI26-XXXX</span>
+            </div>
+          </div>
+
+          <div class="ticket-qr-section">
+            <img id="ticketQrImage" src="" alt="Mã QR Check-in cá nhân" class="qr-image" width="140" height="140">
+            <span class="qr-caption">Quét QR tại quầy Check-in</span>
+          </div>
+        </div>
+        <div class="ticket-notice">
+          📧 Email xác nhận tự động đã được gửi tới hòm thư của bạn. Vui lòng kiểm tra và <strong>chuẩn bị sẵn Laptop</strong> để thực hành trực tiếp!
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="printTicketBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          In Vé / Lưu PDF
+        </button>
+        <button type="button" class="btn-primary" id="confirmDoneBtn">
+          Hoàn Tất
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Trạng thái -->
+  <div id="toastNotification" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,819 @@
+/* ==========================================================================
+   BRAND SHOWCASE - DYNAMIC THEME ENGINE
+   Mục tiêu: Quản lý toàn bộ giao diện qua CSS Variables & Transition 0.5s
+   ========================================================================== */
+
+/* 1. MẶC ĐỊNH :ROOT (THEME ECO LIVING - LIGHT MODE) */
+:root {
+  /* Dynamic Color Variables (Có thể ghi đè bằng JS hoặc Theme classes) */
+  --primary-color:   #10b981; /* Xanh ngọc sinh thái */
+  --primary-hover:   #059669;
+  --primary-glow:    rgba(16, 185, 129, 0.28);
+  --primary-contrast:#ffffff;
+
+  /* Background & Surface Variables */
+  --bg-color:        #f4fdf8;
+  --bg-secondary:    #e6f7ef;
+  --card-bg:         #ffffff;
+  --card-hover-bg:   #fafdfb;
+
+  /* Typography Variables */
+  --text-color:      #064e3b;
+  --text-muted:      #37725e;
+  --border-color:    rgba(16, 185, 129, 0.22);
+  --border-strong:   rgba(16, 185, 129, 0.5);
+
+  /* Font Families */
+  --font-heading:    'Nunito', -apple-system, sans-serif;
+  --font-main:       'Nunito', -apple-system, sans-serif;
+
+  /* System Constants */
+  --transition-theme: all 0.5s ease; /* Yêu cầu: chuyển cảnh mượt mà 0.5s */
+  --radius-sm:       6px;
+  --radius-md:       12px;
+  --radius-lg:       20px;
+  --radius-full:     9999px;
+  --shadow-card:     0 10px 25px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-theme:    0 12px 30px var(--primary-glow);
+}
+
+/* 2. CHẾ ĐỘ DARK MODE (.dark-theme) */
+body.dark-theme {
+  --bg-color:        #0c1512;
+  --bg-secondary:    #12221c;
+  --card-bg:         #182e26;
+  --card-hover-bg:   #1e382f;
+  --text-color:      #ecfdf5;
+  --text-muted:      #9cd8be;
+  --border-color:    rgba(16, 185, 129, 0.28);
+  --shadow-card:     0 14px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* 3. RESET & HIỆU ỨNG CHUYỂN CẢNH TOÀN TRANG (0.5s EASE) */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* Kích hoạt chuyển cảnh mượt mà cho mọi thuộc tính màu sắc, font, viền */
+  transition: background-color 0.5s ease, 
+              color 0.5s ease, 
+              border-color 0.5s ease, 
+              box-shadow 0.5s ease;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 130px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .brand-logo, .hero-title, .section-title {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.content-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-padding {
+  padding: 72px 0;
+}
+
+/* 4. THEME CONTROL TOOLBAR (CỐ ĐỊNH PHÍA TRÊN) */
+.theme-toolbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--card-bg);
+  border-bottom: 1.5px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 10px 0;
+}
+
+.toolbar-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar-brand-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-glow);
+  color: var(--primary-color);
+}
+
+.active-theme-name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* Nhóm nút Preset Theme */
+.theme-presets-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.theme-preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-preset-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary-color);
+}
+
+.theme-preset-btn.active {
+  border-color: var(--primary-color);
+  background-color: var(--primary-glow);
+  box-shadow: 0 0 0 2px var(--primary-color);
+  font-weight: 700;
+}
+
+/* Các chấm màu đại diện */
+.theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-eco       { background-color: #10b981; }
+.dot-luxury    { background-color: #d4af37; }
+.dot-cyberpunk { background-color: #ff007f; }
+.dot-tech      { background-color: #0284c7; }
+
+/* Custom Color Picker & Dark Mode Toggle */
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.custom-color-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.picker-input-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 3px 8px 3px 4px;
+}
+
+.picker-input-container input[type="color"] {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+}
+
+.picker-input-container input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.picker-input-container input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+.color-hex-tag {
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-color);
+}
+
+/* Mode Switcher Toggle */
+.mode-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mode-icon-sun, .mode-icon-moon {
+  font-size: 0.9375rem;
+  user-select: none;
+}
+
+.mode-switch-track {
+  width: 44px;
+  height: 24px;
+  background-color: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-full);
+  position: relative;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.mode-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.dark-theme .mode-switch-thumb {
+  transform: translateX(20px);
+}
+
+/* 5. SITE HEADER */
+.site-header {
+  padding: 16px 0;
+  background-color: var(--bg-color);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-symbol {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  letter-spacing: 0.04em;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.85;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+/* Nút bấm tổng thể theo Theme */
+.btn-theme-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background-color: var(--primary-color);
+  color: var(--primary-contrast);
+  font-family: var(--font-main);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-theme);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-theme-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn-theme-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: var(--font-main);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-theme-outline:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: var(--primary-glow);
+}
+
+/* 6. HERO SECTION VỚI BANNER THAY ĐỔI THEO THEME */
+.hero-section {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-lg);
+  margin: 10px 20px 40px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.hero-media-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease, transform 0.6s ease;
+}
+
+.hero-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 21, 18, 0.88) 0%, rgba(12, 21, 18, 0.65) 55%, rgba(12, 21, 18, 0.25) 100%);
+}
+
+body:not(.dark-theme) .hero-backdrop-overlay {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.78) 55%, rgba(255, 255, 255, 0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  padding: 60px 0;
+}
+
+.hero-tag-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--primary-color);
+  background-color: var(--card-bg);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-color);
+  margin-bottom: 16px;
+}
+
+.hero-description {
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.hero-actions-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* 7. FEATURES & BRAND PHILOSOPHY */
+.section-heading-center {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 48px;
+}
+
+.sub-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.section-title {
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-theme);
+}
+
+.card-icon-bubble {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--primary-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 8. SHOWCASE PRODUCT CARD */
+.showcase-card {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+}
+
+.showcase-image-box {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background-color: var(--card-bg);
+  color: var(--primary-color);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+}
+
+.showcase-details {
+  padding: 40px;
+}
+
+.product-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-color);
+  margin: 6px 0 14px;
+}
+
+.product-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.product-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.stock-status {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 3px 10px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+.product-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 9. LIVE CSS VARIABLE INSPECTOR (CÔNG CỤ BÁO CÁO THỜI GIAN THỰC) */
+.inspector-card {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: var(--border-color);
+}
+.terminal-dots span:nth-child(1) { background-color: #ef4444; }
+.terminal-dots span:nth-child(2) { background-color: #f59e0b; }
+.terminal-dots span:nth-child(3) { background-color: #10b981; }
+
+.inspector-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-color);
+  font-family: monospace;
+}
+
+.mode-state-tag {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  background-color: var(--card-bg);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 24px;
+}
+
+.inspector-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.inspector-item.full-width {
+  grid-column: span 2;
+}
+
+.token-name {
+  font-family: monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.token-val-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-preview-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  display: inline-block;
+}
+
+.token-code {
+  font-family: monospace;
+  font-size: 0.8125rem;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.inspector-footer {
+  padding: 12px 20px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* 10. SITE FOOTER */
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  padding: 48px 0;
+  margin-top: 40px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.footer-brand p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+.footer-copy p {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* 11. RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .showcase-card {
+    grid-template-columns: 1fr;
+  }
+  .showcase-image-box {
+    min-height: 260px;
+  }
+  .inspector-grid {
+    grid-template-columns: 1fr;
+  }
+  .inspector-item.full-width {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .toolbar-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar-actions {
+    justify-content: space-between;
+  }
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .main-nav ul {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .header-cta {
+    display: none;
+  }
+  .hero-section {
+    margin: 10px 10px 30px;
+  }
+}

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA Grand Coupe 2026 - Dòng xe điện thông minh cao cấp kết hợp công nghệ tự hành AI và đỉnh cao chế tác thượng lưu.">
+  <title>AURA Grand Coupe 2026 | Đẳng Cấp Xe Điện Thượng Lưu</title>
+
+  <!-- Google Fonts: Cinzel (Luxury Headings) & Plus Jakarta Sans (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="luxury-theme">
+
+  <!-- 1. STICKY HEADER & NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo" aria-label="AURA Motors Trang Chủ">
+        <span class="logo-emblem">❖</span>
+        <span class="logo-text">AURA</span>
+        <span class="logo-tag">MOTORS</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-desktop" id="navDesktop" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-i18n="nav_about">Giới Thiệu</a></li>
+          <li><a href="#showroom" class="nav-link" data-i18n="nav_showroom">Showroom</a></li>
+          <li><a href="#specs" class="nav-link" data-i18n="nav_specs">Thông Số</a></li>
+          <li><a href="#versions" class="nav-link" data-i18n="nav_versions">Phiên Bản</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions: Language Switcher & Test Drive CTA -->
+      <div class="header-actions">
+        <!-- Language Switcher (I18n VI / EN) -->
+        <button type="button" class="lang-switch-btn" id="langSwitchBtn" aria-label="Chuyển đổi ngôn ngữ">
+          <span class="lang-flag" id="langFlag">🇻🇳</span>
+          <span class="lang-text" id="langLabel">VI</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-alt" id="langAlt">EN</span>
+        </button>
+
+        <!-- CTA Button -->
+        <a href="#contact" class="btn-primary-gold btn-header" data-i18n="cta_test_drive">
+          Đặt Lái Thử
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link" data-i18n="nav_about">Giới Thiệu</a></li>
+        <li><a href="#showroom" class="mobile-nav-link" data-i18n="nav_showroom">Showroom</a></li>
+        <li><a href="#specs" class="mobile-nav-link" data-i18n="nav_specs">Thông Số</a></li>
+        <li><a href="#versions" class="mobile-nav-link" data-i18n="nav_versions">Phiên Bản</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+      </ul>
+      <div class="mobile-drawer-cta">
+        <a href="#contact" class="btn-primary-gold full-width" data-i18n="cta_test_drive">Đặt Lái Thử</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION VỚI VIDEO BACKGROUND & LUXURY COPYWRITING -->
+  <section class="hero-section" id="hero">
+    <!-- Video Background Container -->
+    <div class="hero-video-wrapper" aria-hidden="true">
+      <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80">
+        <!-- Video Loop cao cấp (xe sang chuyển động) -->
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-car-driving-through-a-dark-tunnel-41710-large.mp4" type="video/mp4">
+      </video>
+      <!-- Gradient Dark Overlay -->
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-item">
+        <span class="badge-gold-line"></span>
+        <span data-i18n="hero_eyebrow">THE FUTURE OF LUXURY MOBILITY</span>
+        <span class="badge-gold-line"></span>
+      </div>
+
+      <h1 class="hero-title reveal-item" data-i18n="hero_title">
+        AURA GRAND COUPE
+      </h1>
+
+      <p class="hero-slogan reveal-item" data-i18n="hero_slogan">
+        Biểu Tượng Tương Lai • Đỉnh Cao Xe Điện Thượng Lưu
+      </p>
+
+      <div class="hero-actions reveal-item">
+        <a href="#showroom" class="btn-primary-gold btn-hero-cta" data-i18n="hero_cta">
+          <span>Khám Phá Ngay</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+        </a>
+        <a href="#specs" class="btn-ghost-gold" data-i18n="hero_learn_more">
+          Thông Số Kỹ Thuật
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Key Metrics Bar -->
+    <div class="hero-metrics-bar reveal-item">
+      <div class="metric-item">
+        <span class="metric-value">2.9<small>s</small></span>
+        <span class="metric-label" data-i18n="metric_accel">0 - 100 km/h</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <span class="metric-value">820<small>km</small></span>
+        <span class="metric-label" data-i18n="metric_range">Quãng đường 1 lần sạc</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <span class="metric-value">15<small>phút</small></span>
+        <span class="metric-label" data-i18n="metric_charge">Sạc siêu nhanh 10-80%</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric-item">
+        <span class="metric-value">Level 3</span>
+        <span class="metric-label" data-i18n="metric_pilot">Tự hành AI Copilot</span>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <a href="#about" class="scroll-down-indicator" aria-label="Cuộn xuống để khám phá">
+      <span class="scroll-mouse">
+        <span class="scroll-wheel"></span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 3. ABOUT SECTION: CÔNG NGHỆ PIN XANH & TỰ LÁI AI -->
+  <section class="about-section section-padding" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-media reveal-item">
+          <div class="media-frame">
+            <img 
+              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" 
+              alt="Nội thất và công nghệ tự hành của AURA" 
+              class="about-img"
+              loading="lazy"
+              width="600"
+              height="450"
+            >
+            <div class="media-accent-box">
+              <span class="accent-number">100%</span>
+              <span class="accent-text" data-i18n="about_carbon_free">Năng Lượng Thuần Xanh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal-item">
+          <span class="section-subtitle" data-i18n="about_subtitle">CÔNG NGHỆ TIÊN TIẾN</span>
+          <h2 class="section-title" data-i18n="about_title">Kiến Tạo Từ Sự Hoàn Hảo & Tầm Nhìn Xanh</h2>
+          
+          <p class="about-desc" data-i18n="about_desc">
+            AURA Grand Coupe kết hợp tinh tế giữa công nghệ pin thể rắn siêu mật độ và hệ thống lái tự động thông minh bằng trí tuệ nhân tạo (AI Copilot). Mỗi hành trình là một tuyệt tác êm ái, bảo vệ môi trường tuyệt đối và mang lại sự an tâm tuyệt đối cho chủ nhân.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feat-item">
+              <div class="feat-icon">⚡</div>
+              <div>
+                <h4 data-i18n="feat_battery_title">Pin Thể Rắn Thế Hệ Mới</h4>
+                <p data-i18n="feat_battery_desc">Mật độ năng lượng cao hơn 40%, tuổi thọ pin trên 15 năm và kháng nhiệt tối đa.</p>
+              </div>
+            </div>
+            <div class="about-feat-item">
+              <div class="feat-icon">🧠</div>
+              <div>
+                <h4 data-i18n="feat_ai_title">Trí Tuệ Nhân Tạo Tự Hành Cấp Độ 3</h4>
+                <p data-i18n="feat_ai_desc">Xử lý hơn 250 nghìn tỷ phép tính mỗi giây, tự động đỗ xe và giữ làn an toàn mọi địa hình.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SHOWROOM SẢN PHẨM TƯƠNG TÁC (INTERACTIVE GALLERY) -->
+  <section class="showroom-section section-padding" id="showroom">
+    <div class="section-container">
+      <div class="section-header text-center reveal-item">
+        <span class="section-subtitle" data-i18n="showroom_subtitle">TRẢI NGHIỆM TƯƠNG TÁC</span>
+        <h2 class="section-title" data-i18n="showroom_title">Showroom Ngoại Thất 360</h2>
+        <p class="section-desc" data-i18n="showroom_desc">
+          Tùy chỉnh sắc thái ngoại thất độc bản của AURA Grand Coupe theo phong cách cá nhân của bạn.
+        </p>
+      </div>
+
+      <!-- Car Color Viewer -->
+      <div class="showroom-stage reveal-item">
+        <div class="car-display-wrapper">
+          <img 
+            id="carMainImage" 
+            src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=80" 
+            alt="AURA Grand Coupe - Màu Đen Phantom" 
+            class="car-main-img fade-transition"
+            loading="lazy"
+            width="1000"
+            height="560"
+          >
+          <div class="car-ambient-glow" id="carGlow"></div>
+        </div>
+
+        <!-- Color Details Badge -->
+        <div class="color-info-card">
+          <span class="color-label" data-i18n="color_selected_label">MÀU NGOẠI THẤT:</span>
+          <h3 class="color-name" id="colorNameDisplay" data-i18n="color_black_name">Đen Huyền Bí (Phantom Obsidian)</h3>
+          <p class="color-finish" id="colorFinishDisplay" data-i18n="color_black_desc">Sơn phủ 7 lớp tráng gốm Ceramic chống trầy cao cấp.</p>
+        </div>
+
+        <!-- 3 Color Picker Options (Đen, Đỏ, Trắng) -->
+        <div class="color-swatches" role="radiogroup" aria-label="Lựa chọn màu sắc xe">
+          <button 
+            type="button" 
+            class="swatch-btn active" 
+            data-color="black" 
+            data-img="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=80"
+            data-name-vi="Đen Huyền Bí (Phantom Obsidian)"
+            data-name-en="Phantom Obsidian Black"
+            data-desc-vi="Sơn phủ 7 lớp tráng gốm Ceramic chống trầy cao cấp."
+            data-desc-en="7-layer ceramic protective coating with deep obsidian sheen."
+            aria-label="Chọn màu Đen Huyền Bí"
+            aria-checked="true"
+          >
+            <span class="swatch-circle swatch-black"></span>
+            <span class="swatch-tooltip">Phantom Black</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="swatch-btn" 
+            data-color="red" 
+            data-img="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1400&q=80"
+            data-name-vi="Đỏ Hoàng Gia (Imperial Ruby Red)"
+            data-name-en="Imperial Ruby Red"
+            data-desc-vi="Ánh kim cương ngọc bích toát lên vẻ quyền uy và đam mê tốc độ."
+            data-desc-en="Diamond metallic ruby luster exuding authority and raw passion."
+            aria-label="Chọn màu Đỏ Hoàng Gia"
+            aria-checked="false"
+          >
+            <span class="swatch-circle swatch-red"></span>
+            <span class="swatch-tooltip">Imperial Red</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="swatch-btn" 
+            data-color="white" 
+            data-img="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=80"
+            data-name-vi="Trắng Kim Cương (Diamond Platinum)"
+            data-name-en="Diamond Platinum White"
+            data-desc-vi="Sắc trắng ánh ngọc trai đa tầng tinh khôi và sang trọng."
+            data-desc-en="Multi-layer pearl white radiating pure elegance and sophistication."
+            aria-label="Chọn màu Trắng Kim Cương"
+            aria-checked="false"
+          >
+            <span class="swatch-circle swatch-white"></span>
+            <span class="swatch-tooltip">Platinum White</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 3 PHIÊN BẢN XE: STANDARD, PLUS, LUXURY FLAGSHIP -->
+  <section class="versions-section section-padding" id="versions">
+    <div class="section-container">
+      <div class="section-header text-center reveal-item">
+        <span class="section-subtitle" data-i18n="versions_subtitle">BỘ SƯU TẬP ĐỘC BẢN</span>
+        <h2 class="section-title" data-i18n="versions_title">Ba Phiên Bản Đẳng Cấp</h2>
+        <p class="section-desc" data-i18n="versions_desc">
+          Lựa chọn cấu hình phù hợp với phong cách sống và nhu cầu chinh phục của bạn.
+        </p>
+      </div>
+
+      <div class="versions-grid">
+        <!-- Phiên bản 1: Tiêu Chuẩn (Standard) -->
+        <article class="version-card reveal-item">
+          <div class="card-header">
+            <span class="version-badge" data-i18n="ver_standard_badge">ĐÔ THỊ TINH TẾ</span>
+            <h3 class="version-name" data-i18n="ver_standard_name">AURA Standard</h3>
+            <p class="version-price" data-i18n="ver_standard_price">Từ 1.890.000.000 VNĐ</p>
+          </div>
+          <p class="version-desc" data-i18n="ver_standard_desc">
+            Sự khởi đầu hoàn mỹ cho phong cách sống thời thượng. Dẫn động cầu sau (RWD), khả năng di chuyển linh hoạt và đầy đủ tiện nghi công nghệ thông minh.
+          </p>
+          <ul class="version-features">
+            <li><span>✓</span> <strong data-i18n="v_spec_std_range">Quãng đường:</strong> 580 km</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_std_speed">Tăng tốc 0-100:</strong> 4.8 giây</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_std_pilot">Hỗ trợ lái:</strong> AI Copilot Level 2+</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_std_screen">Màn hình:</strong> OLED Curved 15.6 inch</li>
+          </ul>
+          <a href="#contact" class="btn-ghost-gold full-width" data-i18n="btn_choose_version">Chọn Phiên Bản Này</a>
+        </article>
+
+        <!-- Phiên bản 2: Nâng Cao (Plus) -->
+        <article class="version-card highlight reveal-item">
+          <div class="card-tag" data-i18n="ver_plus_tag">ĐƯỢC YÊU THÍCH NHẤT</div>
+          <div class="card-header">
+            <span class="version-badge" data-i18n="ver_plus_badge">HIỆU NĂNG THỂ THAO</span>
+            <h3 class="version-name" data-i18n="ver_plus_name">AURA Plus</h3>
+            <p class="version-price" data-i18n="ver_plus_price">Từ 2.390.000.000 VNĐ</p>
+          </div>
+          <p class="version-desc" data-i18n="ver_plus_desc">
+            Cân bằng đỉnh cao giữa sức mạnh thể thao và sự êm ái. Hệ thống 2 mô tơ điện kép dẫn động 4 bánh toàn thời gian (AWD) bứt tốc mãnh liệt.
+          </p>
+          <ul class="version-features">
+            <li><span>✓</span> <strong data-i18n="v_spec_plus_range">Quãng đường:</strong> 720 km</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_plus_speed">Tăng tốc 0-100:</strong> 3.6 giây</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_plus_pilot">Hỗ trợ lái:</strong> AI Copilot Level 2.5</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_plus_audio">Âm thanh:</strong> 18 Loa Burmester High-End</li>
+          </ul>
+          <a href="#contact" class="btn-primary-gold full-width" data-i18n="btn_choose_version">Chọn Phiên Bản Này</a>
+        </article>
+
+        <!-- Phiên bản 3: Cao Cấp (Luxury Flagship) -->
+        <article class="version-card reveal-item">
+          <div class="card-header">
+            <span class="version-badge" data-i18n="ver_lux_badge">TUYỆT TÁC THƯỢNG LƯU</span>
+            <h3 class="version-name" data-i18n="ver_lux_name">AURA Luxury Flagship</h3>
+            <p class="version-price" data-i18n="ver_lux_price">Từ 3.190.000.000 VNĐ</p>
+          </div>
+          <p class="version-desc" data-i18n="ver_lux_desc">
+            Đỉnh cao chế tác thủ công với da Nappa nguyên tấm, trần sao Starlight Panorama và trí tuệ tự hành AI Cấp độ 3 cá nhân hóa tối đa.
+          </p>
+          <ul class="version-features">
+            <li><span>✓</span> <strong data-i18n="v_spec_lux_range">Quãng đường:</strong> 820 km</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_lux_speed">Tăng tốc 0-100:</strong> 2.9 giây siêu tốc</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_lux_pilot">Hỗ trợ lái:</strong> AI Copilot Level 3 độc quyền</li>
+            <li><span>✓</span> <strong data-i18n="v_spec_lux_cabin">Tiện nghi:</strong> Ghế thương gia massage 8 điểm</li>
+          </ul>
+          <a href="#contact" class="btn-ghost-gold full-width" data-i18n="btn_choose_version">Chọn Phiên Bản Này</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. THÔNG SỐ KỸ THUẬT SẢN PHẨM (TABS COMPONENT) -->
+  <section class="specs-section section-padding" id="specs">
+    <div class="section-container">
+      <div class="section-header text-center reveal-item">
+        <span class="section-subtitle" data-i18n="specs_subtitle">CHI TIẾT KỸ THUẬT</span>
+        <h2 class="section-title" data-i18n="specs_title">Thông Số Kỹ Thuật Chuyên Sâu</h2>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="tabs-container reveal-item">
+        <div class="tabs-nav" role="tablist" aria-label="Thông số kỹ thuật">
+          <button type="button" class="tab-btn active" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">
+            <span class="tab-icon">⚡</span>
+            <span data-i18n="tab_motor">Động Cơ & Vận Hành</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">
+            <span class="tab-icon">🔋</span>
+            <span data-i18n="tab_battery">Pin & Hệ Thống Sạc</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">
+            <span class="tab-icon">🛡️</span>
+            <span data-i18n="tab_safety">Trí Tuệ AI & An Toàn</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="tab-panel-4" data-tab="4">
+            <span class="tab-icon">✨</span>
+            <span data-i18n="tab_comfort">Nội Thất & Tiện Nghi</span>
+          </button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="tab-content-wrapper">
+          <!-- Panel 1: Motor -->
+          <div class="tab-panel active" role="tabpanel" id="tab-panel-1" aria-labelledby="tab-btn-1">
+            <div class="specs-table-grid">
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_power">Công suất tối đa:</span>
+                <span class="spec-val">680 Mã lực (500 kW)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_torque">Mô-men xoắn cực đại:</span>
+                <span class="spec-val">850 Nm tức thì</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_drivetrain">Hệ dẫn động:</span>
+                <span class="spec-val">AWD 2 Mô tơ điện đồng bộ</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_maxspeed">Vận tốc tối đa:</span>
+                <span class="spec-val">260 km/h (giới hạn điện tử)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Battery -->
+          <div class="tab-panel" role="tabpanel" id="tab-panel-2" aria-labelledby="tab-btn-2">
+            <div class="specs-table-grid">
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_bat_type">Công nghệ pin:</span>
+                <span class="spec-val">Solid-State Lithium (Pin Thể Rắn)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_bat_cap">Dung lượng danh định:</span>
+                <span class="spec-val">118 kWh</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_charge_fast">Thời gian sạc DC (350kW):</span>
+                <span class="spec-val">15 phút (10% - 80%)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_charge_home">Sạc xoay chiều AC tại nhà:</span>
+                <span class="spec-val">7.5 giờ (Bộ sạc Wallbox 22kW)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: AI & Safety -->
+          <div class="tab-panel" role="tabpanel" id="tab-panel-3" aria-labelledby="tab-btn-3">
+            <div class="specs-table-grid">
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_ai_chip">Chip xử lý AI:</span>
+                <span class="spec-val">Dual NVIDIA DRIVE Orin (508 TOPS)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_sensors">Hệ thống cảm biến:</span>
+                <span class="spec-val">1 LiDAR tầm xa, 12 Camera 8K, 12 Radar siêu âm</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_euro_ncap">Tiêu chuẩn an toàn:</span>
+                <span class="spec-val">5 Sao Euro NCAP & ASEAN NCAP</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_airbags">Hệ thống túi khí:</span>
+                <span class="spec-val">11 Túi khí bao quanh 360 độ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Interior -->
+          <div class="tab-panel" role="tabpanel" id="tab-panel-4" aria-labelledby="tab-btn-4">
+            <div class="specs-table-grid">
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_leather">Chất liệu bọc ghế:</span>
+                <span class="spec-val">Da Nappa Ý chần bông thủ công</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_display">Hệ thống hiển thị:</span>
+                <span class="spec-val">Màn hình vô cực Hyperscreen 32 inch</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_sound">Hệ thống âm thanh vòm:</span>
+                <span class="spec-val">Burmester 4D 24 loa công suất 1.450W</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="lbl_climate">Hệ thống điều hòa:</span>
+                <span class="spec-val">4 Vùng độc lập lọc bụi mịn HEPA & Hương nước hoa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECTION LIÊN HỆ & ĐĂNG KÝ LÁI THỬ -->
+  <section class="contact-section section-padding" id="contact">
+    <div class="section-container">
+      <div class="contact-card reveal-item">
+        <div class="contact-header text-center">
+          <span class="section-subtitle" data-i18n="contact_subtitle">TRẢI NGHIỆM ĐỘC QUYỀN</span>
+          <h2 class="section-title" data-i18n="contact_title">Đăng Ký Lái Thử Trải Nghiệm Thượng Lưu</h2>
+          <p class="section-desc" data-i18n="contact_desc">
+            Chuyên viên cao cấp của AURA sẽ mang xe đến tận tư gia hoặc cơ quan của quý khách để trải nghiệm.
+          </p>
+        </div>
+
+        <form class="contact-form" id="leadForm" novalidate>
+          <div class="form-row">
+            <div class="input-wrap">
+              <label for="leadName" data-i18n="lbl_fullname">Họ và tên của Quý khách *</label>
+              <input type="text" id="leadName" name="name" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="input-wrap">
+              <label for="leadPhone" data-i18n="lbl_phone_num">Số điện thoại *</label>
+              <input type="tel" id="leadPhone" name="phone" placeholder="09xxxxxxxx" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-wrap">
+              <label for="leadCity" data-i18n="lbl_city">Tỉnh / Thành phố *</label>
+              <select id="leadCity" name="city" required>
+                <option value="HCM">TP. Hồ Chí Minh</option>
+                <option value="HN">Hà Nội</option>
+                <option value="DN">Đà Nẵng</option>
+                <option value="OTHER">Tỉnh thành khác</option>
+              </select>
+            </div>
+            <div class="input-wrap">
+              <label for="leadVersion" data-i18n="lbl_interested_ver">Phiên bản quan tâm *</label>
+              <select id="leadVersion" name="version">
+                <option value="Luxury">AURA Luxury Flagship</option>
+                <option value="Plus">AURA Plus</option>
+                <option value="Standard">AURA Standard</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary-gold full-width" id="submitLeadBtn" data-i18n="btn_submit_testdrive">
+            Gửi Yêu Cầu Lái Thử
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER CHUYÊN NGHIỆP 3 CỘT -->
+  <footer class="site-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <!-- Cột 1: Thông tin công ty & Triết lý -->
+        <div class="footer-col">
+          <div class="footer-logo">
+            <span class="logo-emblem">❖</span>
+            <span class="logo-text">AURA MOTORS</span>
+          </div>
+          <p class="footer-about" data-i18n="footer_about">
+            Nhà chế tác phương tiện thuần điện cao cấp hàng đầu thế giới, tiên phong dung hòa giữa công nghệ trí tuệ nhân tạo và đẳng cấp thượng lưu bền vững.
+          </p>
+          <div class="footer-address">
+            <p>📍 AURA Tower, 88 Đồng Khởi, Bến Nghé, Quận 1, TP.HCM</p>
+            <p>📞 Hotline: 1800 8899 (Miễn phí 24/7)</p>
+            <p>✉️ Email: vip@auramotors.luxury</p>
+          </div>
+        </div>
+
+        <!-- Cột 2: Liên kết nhanh -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_quick_links">Liên Kết Nhanh</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" data-i18n="nav_home">Trang Chủ</a></li>
+            <li><a href="#about" data-i18n="nav_about">Về Thương Hiệu</a></li>
+            <li><a href="#showroom" data-i18n="nav_showroom">Showroom 360</a></li>
+            <li><a href="#versions" data-i18n="nav_versions">Bảng Giá Phiên Bản</a></li>
+            <li><a href="#specs" data-i18n="nav_specs">Thông Số Kỹ Thuật</a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Mạng xã hội & Bản tin VIP -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_newsletter_title">Bản Tin Thượng Lưu</h4>
+          <p class="footer-newsletter-desc" data-i18n="footer_newsletter_desc">
+            Nhận thư mời độc quyền cho các sự kiện ra mắt xe riêng tư và ưu đãi đặc quyền từ AURA.
+          </p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Cảm ơn Quý khách đã đăng ký bản tin AURA VIP!');">
+            <input type="email" placeholder="Email của Quý khách..." required>
+            <button type="submit" class="btn-primary-gold" data-i18n="btn_subscribe">Gửi</button>
+          </form>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+            <a href="#" class="social-icon" aria-label="YouTube">YT</a>
+            <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">IN</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AURA MOTORS VIETNAM. Tất cả quyền được bảo lưu. Thiết kế bài tập 4 Landing Page Cao Cấp.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. NÚT CHAT ZALO / HOTLINE CỐ ĐỊNH VỚI HIỆU ỨNG RUNG SHAKE CHU KỲ 5 GIÂY -->
+  <div class="floating-contact" id="floatingContact">
+    <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="zalo-float-btn shake-pulse" id="zaloBtn" aria-label="Chat Zalo Tư Vấn Trực Tiếp">
+      <div class="zalo-icon-badge">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#0068FF"/><path d="M14 26C14 20 18.5 15 24 15C29.5 15 34 20 34 26C34 32 29.5 37 24 37C21.5 37 19.5 36.2 17.8 35L14 36L15.2 32.5C14.4 30.6 14 28.4 14 26Z" fill="white"/><text x="24" y="28" font-size="9" font-weight="bold" fill="#0068FF" text-anchor="middle" font-family="Arial">Zalo</text></svg>
+      </div>
+      <span class="zalo-label" data-i18n="chat_zalo_label">Tư vấn Zalo 24/7</span>
+    </a>
+  </div>
+
+  <!-- 10. POPUP KHUYẾN MÃI (HIỂN THỊ SAU 10 GIÂY HOẶC TRIGGER) -->
+  <div class="promo-modal-backdrop" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle" style="display: none;">
+    <div class="promo-modal-card">
+      <button type="button" class="promo-close-btn" id="closePromoBtn" aria-label="Đóng popup ưu đãi">✕</button>
+
+      <div class="promo-badge-tag">ĐẶC QUYỀN THƯỢNG LƯU</div>
+      <div class="promo-emblem">🎁</div>
+
+      <h3 id="promoTitle" class="promo-title" data-i18n="promo_title">Đặc Quyền Giảm 10%</h3>
+      <p class="promo-desc" data-i18n="promo_desc">
+        Chúc mừng Quý khách! Nhận ngay mã ưu đãi đặc quyền 10% phí trước bạ hoặc gói phụ kiện Luxury Carbon trị giá 200 triệu đồng khi đặt cọc online hôm nay.
+      </p>
+
+      <div class="promo-code-box">
+        <span class="code-label" data-i18n="promo_code_label">MÃ ƯU ĐÃI CỦA QUÝ KHÁCH:</span>
+        <div class="code-value-wrap">
+          <span class="code-text" id="voucherCode">AURA-LUXURY10</span>
+          <button type="button" class="btn-copy-code" id="copyCodeBtn" data-i18n="btn_copy">Sao Chép</button>
+        </div>
+      </div>
+
+      <div class="promo-actions">
+        <a href="#contact" class="btn-primary-gold full-width" id="claimPromoBtn" data-i18n="btn_claim_promo">
+          Áp Dụng Mã & Đặt Lái Thử
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+

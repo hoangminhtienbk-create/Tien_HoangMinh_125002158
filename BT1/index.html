@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalized AI Task Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Mobile Toggle Header Bar -->
+    <div class="mobile-top-bar">
+      <button id="sidebarToggle" class="btn-icon" aria-label="Đóng mở Sidebar">
+        <span class="hamburger-icon"></span>
+      </button>
+      <span class="mobile-logo">AI Dashboard</span>
+    </div>
+
+    <!-- Sidebar (Collapsible on mobile) -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <h2>📊 Task Insights</h2>
+      </div>
+
+      <!-- Real-time Search -->
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">Tìm kiếm công việc</label>
+        <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm công việc..." aria-label="Tìm kiếm công việc">
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <h3>Bộ lọc trạng thái</h3>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">Tất cả</button>
+          <button class="filter-btn" data-filter="active">Chưa xong</button>
+          <button class="filter-btn" data-filter="completed">Đã xong</button>
+        </div>
+      </div>
+
+      <!-- Stats Widget -->
+      <div class="stats-card">
+        <h3>Thống kê tổng quan</h3>
+        <ul class="stats-list">
+          <li>Tổng công việc: <strong id="statTotal">0</strong></li>
+          <li>Đã hoàn thành: <strong id="statCompleted">0</strong></li>
+          <li>Tỉ lệ hoàn thành: <strong id="statRate">0%</strong></li>
+        </ul>
+      </div>
+
+      <!-- Giả lập thông báo trường/lớp -->
+      <div class="news-card">
+        <h4>📢 Thông báo mới</h4>
+        <p>Lịch thi học kỳ dự kiến bắt đầu từ ngày 15 tới. Hãy hoàn thành các task đúng hạn!</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div class="greeting-wrap">
+          <h1 id="userGreeting">Chào bạn, hôm nay bạn thế nào?</h1>
+          <div class="realtime-clock" id="realtimeClock" aria-live="polite">00:00:00</div>
+        </div>
+        <div class="header-actions">
+          <!-- Dark Mode Switch -->
+          <button id="themeToggle" class="theme-toggle-btn" aria-label="Chuyển chế độ giao diện">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-text">Dark Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Input Section -->
+      <section class="task-input-section" aria-label="Thêm công việc mới">
+        <form id="taskForm" class="task-form" onsubmit="return false;">
+          <input 
+            type="text" 
+            id="taskInput" 
+            placeholder="Nhập tên công việc cần làm hôm nay..." 
+            autocomplete="off"
+            aria-label="Tên công việc"
+          >
+          <select id="prioritySelect" aria-label="Mức độ ưu tiên">
+            <option value="normal">Bình thường</option>
+            <option value="high">Quan trọng</option>
+            <option value="low">Thấp</option>
+          </select>
+          <button type="submit" id="addTaskBtn" class="btn-primary">Thêm</button>
+        </form>
+      </section>
+
+      <!-- Task List Section -->
+      <section class="task-list-section" aria-label="Danh sách công việc">
+        <ul id="taskList" class="task-list">
+          <!-- Các item <li> được render động qua JavaScript -->
+        </ul>
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <p>🎉 Tuyệt vời! Bạn không còn công việc nào tồn đọng.</p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer">
+        <p>Tổng số công việc: <span id="footerTaskCount">0</span></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

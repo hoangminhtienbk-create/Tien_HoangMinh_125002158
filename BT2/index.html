@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather & Travel Planner - Kế hoạch Du lịch & Thời tiết</title>
+  <!-- SEO & Accessibility -->
+  <meta name="description" content="Ứng dụng tra cứu thời tiết và lên lịch trình du lịch cá nhân với phong cách thiết kế Glassmorphism hiện đại">
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top Global Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Compass / Plane Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>Weather &amp; Travel Planner</h1>
+          <p>Lên kế hoạch thông minh &bull; Đồng bộ thời tiết thực tế</p>
+        </div>
+      </div>
+
+      <div class="header-status-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>LocalStorage Đã Đồng Bộ</span>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Layout -->
+    <main class="main-dashboard">
+      <!-- ==========================================
+           LEFT COLUMN: WEATHER & TRAVEL BLOGGER
+           ========================================== -->
+      <section class="glass-panel weather-module" aria-label="Khu vực thông tin thời tiết">
+        <!-- City Selector -->
+        <div class="city-select-group">
+          <label for="citySelect">Chọn điểm đến du lịch</label>
+          <div class="custom-select-wrapper">
+            <select id="citySelect" class="custom-select" aria-label="Chọn thành phố"></select>
+            <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dynamic Weather Card -->
+        <article class="weather-hero-card">
+          <div class="weather-hero-content">
+            <div class="weather-header-row">
+              <h2 id="cityNameDisplay" class="city-name-display">Đang tải...</h2>
+              <span id="weatherConditionTag" class="weather-condition-tag">Nắng ấm</span>
+            </div>
+
+            <div class="temperature-display-row">
+              <div id="tempDisplay" class="temp-large">--°C</div>
+              <div id="weatherIconWrapper" class="weather-icon-wrapper" aria-hidden="true">
+                <!-- Injected dynamically via JS -->
+              </div>
+            </div>
+
+            <div class="weather-metrics-grid">
+              <div class="metric-item">
+                <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                <div class="metric-text">
+                  <span>Độ ẩm</span>
+                  <strong id="humidityDisplay">--%</strong>
+                </div>
+              </div>
+
+              <div class="metric-item">
+                <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                <div class="metric-text">
+                  <span>Tốc độ gió</span>
+                  <strong id="windDisplay">-- km/h</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Smart Outfit / Advice Box (Requirement 4.1) -->
+        <div class="smart-suggestion-card">
+          <div class="suggestion-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div class="suggestion-content">
+            <h4 id="suggestionTitle">Gợi ý trang phục thông minh</h4>
+            <p id="suggestionText">Đang phân tích thời tiết...</p>
+          </div>
+        </div>
+
+        <!-- Travel Blogger Spotlight -->
+        <div class="blogger-spotlight-card">
+          <div class="blogger-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Travel Blogger Review</span>
+          </div>
+          <h4 id="spotlightTitle" class="spotlight-title">Địa điểm nổi bật</h4>
+          <p id="spotlightDesc" class="spotlight-desc">Đang cập nhật đánh giá điểm đến...</p>
+        </div>
+
+        <!-- Departure Countdown Timer (Requirement 4.3) -->
+        <div class="countdown-card">
+          <div class="countdown-header">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Đếm ngược ngày khởi hành
+            </h4>
+          </div>
+
+          <div class="date-picker-row">
+            <input type="datetime-local" id="countdownInput" class="custom-date-input" aria-label="Chọn ngày khởi hành">
+            <button type="button" id="btnSaveCountdown" class="btn btn-glass" style="padding: 6px 12px; font-size: 0.8rem;">
+              Đặt lịch
+            </button>
+          </div>
+
+          <div class="countdown-digits-grid">
+            <div class="digit-box">
+              <span id="countdownDays" class="digit-val">00</span>
+              <span class="digit-lbl">Ngày</span>
+            </div>
+            <div class="digit-box">
+              <span id="countdownHours" class="digit-val">00</span>
+              <span class="digit-lbl">Giờ</span>
+            </div>
+            <div class="digit-box">
+              <span id="countdownMinutes" class="digit-val">00</span>
+              <span class="digit-lbl">Phút</span>
+            </div>
+            <div class="digit-box">
+              <span id="countdownSeconds" class="digit-val">00</span>
+              <span class="digit-lbl">Giây</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           RIGHT COLUMN: ITINERARY PLANNER
+           ========================================== -->
+      <section class="glass-panel itinerary-module" aria-label="Khu vực quản lý lịch trình">
+        <!-- Section Header Bar -->
+        <div class="itinerary-header-bar">
+          <div class="itinerary-title-group">
+            <h2>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#38bdf8" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Lịch Trình Chi Tiết
+            </h2>
+            <p id="itemCounter">Hiển thị 0 / 0 địa điểm</p>
+          </div>
+
+          <div class="action-buttons-group">
+            <!-- Export to TXT button (Requirement 4.2) -->
+            <button type="button" id="btnExportTxt" class="btn btn-glass" title="Xuất toàn bộ lịch trình ra file text .txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Xuất File .txt
+            </button>
+
+            <!-- Clear all button -->
+            <button type="button" id="btnClearAll" class="btn btn-danger-outline" title="Xóa toàn bộ danh sách">
+              Xóa Hết
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Destination Form -->
+        <form id="itineraryForm" class="itinerary-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inputPlaceName">Tên địa điểm du lịch</label>
+              <input 
+                type="text" 
+                id="inputPlaceName" 
+                class="form-control" 
+                placeholder="Ví dụ: Ghé thăm Thác Giang Điền..." 
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="inputVisitTime">Thời gian ghé thăm</label>
+              <input 
+                type="text" 
+                id="inputVisitTime" 
+                class="form-control" 
+                placeholder="Ví dụ: 09:00 AM hoặc Chiều mai" 
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="height: 44px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Thêm Địa Điểm
+            </button>
+          </div>
+        </form>
+
+        <!-- Search, Filter, Sort & PageSize Bar (.skill requirement) -->
+        <div class="list-controls-bar">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+              type="text" 
+              id="searchInput" 
+              class="search-control" 
+              placeholder="Tìm kiếm địa điểm..." 
+              aria-label="Tìm kiếm địa điểm"
+            >
+          </div>
+
+          <div class="filter-sort-group">
+            <!-- Filter Dropdown -->
+            <select id="filterStatus" class="select-compact" aria-label="Lọc theo trạng thái">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chưa đến</option>
+              <option value="visited">Đã đến</option>
+            </select>
+
+            <!-- Sort Dropdown -->
+            <select id="sortOrder" class="select-compact" aria-label="Sắp xếp danh sách">
+              <option value="time-asc">Thời gian (Sớm &rarr; Muộn)</option>
+              <option value="time-desc">Thời gian (Muộn &rarr; Sớm)</option>
+              <option value="title-asc">Tên (A &rarr; Z)</option>
+              <option value="title-desc">Tên (Z &rarr; A)</option>
+            </select>
+
+            <!-- Page Size Dropdown -->
+            <select id="pageSizeSelect" class="select-compact" aria-label="Số mục trên trang">
+              <option value="10">10 / trang</option>
+              <option value="20">20 / trang</option>
+              <option value="50">50 / trang</option>
+              <option value="all">Tất cả (All)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Itinerary Items Container -->
+        <ul id="itineraryList" class="itinerary-list" aria-label="Danh sách địa điểm du lịch">
+          <!-- Dynamically populated via JS -->
+        </ul>
+
+        <!-- Empty State Component -->
+        <div id="emptyState" class="empty-state-card" style="display: none;">
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <h3>Chưa có địa điểm nào</h3>
+          <p>Danh sách lịch trình hiện đang trống hoặc không có kết quả phù hợp với bộ lọc tìm kiếm.</p>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-bar">
+          <span>Điều hướng trang</span>
+          <div id="paginationControls" class="pagination-controls">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Weather &amp; Travel Planner &bull; Thiết kế Glassmorphism chuẩn UI/UX &bull; Dữ liệu lưu trữ LocalStorage</p>
+    </footer>
+  </div>
+
+  <!-- External JavaScript Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>
+
