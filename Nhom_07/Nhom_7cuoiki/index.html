@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Thống Quản Lý Tài Chính & Thu Chi Nội Bộ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- 1. HEADER CHÍNH & THANH ĐIỀU HƯỚNG         -->
+  <!-- ========================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-block">
+        <!-- SVG Icon Logo Biểu Tượng Ngân Hàng / Tài Chính -->
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21h18M3 10h18M5 10v11M9 10v11M15 10v11M19 10v11M12 2L2 7h20L12 2z"></path>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-subtitle">PHÂN HỆ QUẢN TRỊ TÀI CHÍNH NỘI BỘ</span>
+          <!-- Duy nhất 1 thẻ h1 hiển thị trên toàn ứng dụng -->
+          <h1 id="app-main-heading" class="app-title">Tổng Quan Tài Chính & Thu Chi</h1>
+        </div>
+      </div>
+
+      <!-- Thanh điều hướng 3 phân hệ -->
+      <nav class="app-nav" aria-label="Điều hướng phân hệ tài chính">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#tong-quan" class="nav-link is-active" data-view="tong-quan" id="nav-btn-tong-quan">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9"></rect>
+                <rect x="14" y="3" width="7" height="5"></rect>
+                <rect x="14" y="12" width="7" height="9"></rect>
+                <rect x="3" y="16" width="7" height="5"></rect>
+              </svg>
+              <span>Tổng quan tài chính</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#nhat-ky" class="nav-link" data-view="nhat-ky" id="nav-btn-nhat-ky">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <span>Nhật ký giao dịch</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#phieu-thu-chi" class="nav-link" data-view="phieu-thu-chi" id="nav-btn-phieu-thu-chi">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              <span>Lập phiếu thu / chi</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#bao-cao" class="nav-link" data-view="bao-cao" id="nav-btn-bao-cao">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Báo cáo dòng tiền</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 2. KHU VỰC NỘI DUNG CHÍNH (MAIN CONTENT)    -->
+  <!-- ========================================== -->
+  <main class="app-main">
+
+    <!-- ---------------------------------------- -->
+    <!-- PHÂN HỆ 1: TRANG CHỦ - TỔNG QUAN TÀI CHÍNH-->
+    <!-- ---------------------------------------- -->
+    <section id="tong-quan" class="content-section is-active" aria-labelledby="section-title-tong-quan">
+      <header class="section-header">
+        <h2 id="section-title-tong-quan" class="section-title">Chỉ Số Dòng Tiền &amp; Phân Tích Thu Chi Thời Gian Thực</h2>
+        <p class="section-desc">Theo dõi số dư thanh khoản tức thời, cân đối nguồn thu và kiểm soát các hạng mục chi tiêu trọng điểm của doanh nghiệp.</p>
+      </header>
+
+      <!-- Nhóm 4 thẻ tóm tắt tài chính (KPI Cards) - CSS Grid bằng nhau kích thước -->
+      <div class="card-grid financial-metrics-grid" id="metrics-container">
+        
+        <!-- Thẻ 1: Số dư hiện tại -->
+        <article class="card metric-card balance-card">
+          <div class="card-header">
+            <span class="card-tag" id="kpi-balance-status">Thanh khoản an toàn</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Số Dư Quỹ Khả Dụng</h3>
+            <p class="metric-value text-balance" id="kpi-current-balance">0 ₫</p>
+            <p class="card-note" id="kpi-balance-desc">Tổng dòng tiền mặt và tiền gửi ngân hàng sẵn sàng chi trả vận hành.</p>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky">Tra cứu biến động &rarr;</button>
+        </article>
+
+        <!-- Thẻ 2: Tổng thu -->
+        <article class="card metric-card income-card">
+          <div class="card-header">
+            <span class="card-tag card-tag-income" id="kpi-income-count">0 phiếu thu</span>
+            <svg class="metric-icon icon-income" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Tổng Doanh Thu Đã Thu</h3>
+            <p class="metric-value text-income" id="kpi-total-income">0 ₫</p>
+            <p class="card-note">Nguồn thu từ hợp đồng khách hàng, dịch vụ phát triển và cổ tức đầu tư.</p>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky" data-filter="Thu">Xem phiếu thu &rarr;</button>
+        </article>
+
+        <!-- Thẻ 3: Tổng chi -->
+        <article class="card metric-card expense-card">
+          <div class="card-header">
+            <span class="card-tag card-tag-expense" id="kpi-expense-count">0 phiếu chi</span>
+            <svg class="metric-icon icon-expense" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Tổng Chi Phí Đã Duyệt</h3>
+            <p class="metric-value text-expense" id="kpi-total-expense">0 ₫</p>
+            <p class="card-note">Các khoản chi lương thưởng, tiền thuê trụ sở, máy chủ điện toán đám mây.</p>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky" data-filter="Chi">Xem phiếu chi &rarr;</button>
+        </article>
+
+        <!-- Thẻ 4: Tỷ lệ an toàn dòng tiền -->
+        <article class="card metric-card ratio-card">
+          <div class="card-header">
+            <span class="card-tag">Tỷ lệ chi tiêu / thu</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="6" x2="12" y2="12"></line>
+              <line x1="12" y1="12" x2="16" y2="14"></line>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Hệ Số Quản Trị Chi Phí</h3>
+            <p class="metric-value" id="kpi-expense-ratio">0.0%</p>
+            <p class="card-note" id="kpi-ratio-desc">Ngưỡng cảnh báo an toàn dòng tiền duy trì mức dưới 85% tổng thu vào.</p>
+          </div>
+          <button type="button" class="btn btn-primary card-btn" data-target="phieu-thu-chi">Lập phiếu mới &plus;</button>
+        </article>
+
+      </div>
+
+      <!-- Khu vực phân tích sâu: Biểu đồ tròn tỷ lệ + Widget Các khoản chi lớn nhất -->
+      <div class="analytics-layout">
+        
+        <!-- Cột trái: Biểu đồ tròn phân tích tỷ lệ Thu - Chi (SVG thuần + CSS Conic Gradient) -->
+        <article class="card analytics-card chart-analytics-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Cơ Cấu Tỷ Lệ Thu Chi (Thu vs Chi)</h3>
+              <span class="card-subtitle">Biểu đồ Donut SVG thuần &bull; Tự động đồng bộ</span>
+            </div>
+            <span class="card-tag" id="chart-ratio-badge">Cân đối</span>
+          </div>
+          <div class="card-body chart-body">
+            
+            <div class="chart-wrapper">
+              <!-- SVG Donut Chart thuần với role và aria-label chuẩn hỗ trợ tiếp cận -->
+              <svg class="donut-chart-svg" viewBox="0 0 42 42" role="img" aria-label="Biểu đồ tròn thể hiện tỷ lệ thu chi thực tế">
+                <!-- Vòng nền xám nhạt -->
+                <circle class="donut-bg" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
+                <!-- Cung tròn Khoản Thu (Xanh lục kế toán) -->
+                <circle id="donut-segment-income" class="donut-segment donut-segment-income" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#166534" stroke-width="5" stroke-dasharray="50 50" stroke-dashoffset="25"></circle>
+                <!-- Cung tròn Khoản Chi (Đỏ mận chi phí) -->
+                <circle id="donut-segment-expense" class="donut-segment donut-segment-expense" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#991b1b" stroke-width="5" stroke-dasharray="50 50" stroke-dashoffset="75"></circle>
+              </svg>
+              <!-- Nhãn thông tin trung tâm biểu đồ -->
+              <div class="chart-center-label">
+                <span class="center-title">Dòng tiền ròng</span>
+                <span class="center-value" id="chart-balance-summary">Đang tính...</span>
+              </div>
+            </div>
+
+            <!-- Thanh tỷ lệ thuần CSS Conic Gradient hiển thị tương thích song song -->
+            <div class="conic-bar-container" title="Thanh phân bổ tỷ lệ dòng tiền">
+              <div class="conic-ratio-bar" id="css-conic-bar"></div>
+            </div>
+
+            <!-- Chú thích chi tiết số liệu biểu đồ (Legends) -->
+            <ul class="chart-legend-list">
+              <li class="legend-item">
+                <span class="legend-color-dot dot-income"></span>
+                <span class="legend-name">Tổng Khoản Thu:</span>
+                <strong class="legend-val text-income" id="legend-income-val">0 ₫ (0%)</strong>
+              </li>
+              <li class="legend-item">
+                <span class="legend-color-dot dot-expense"></span>
+                <span class="legend-name">Tổng Khoản Chi:</span>
+                <strong class="legend-val text-expense" id="legend-expense-val">0 ₫ (0%)</strong>
+              </li>
+              <li class="legend-item legend-item-net">
+                <span class="legend-color-dot dot-balance"></span>
+                <span class="legend-name">Số Dư Chênh Lệch:</span>
+                <strong class="legend-val" id="legend-balance-val">0 ₫</strong>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <p class="chart-tip">Tỷ lệ biểu diễn phần trăm giữa tổng dòng tiền thu vào so với tổng chi phí đã chi trả.</p>
+          </div>
+        </article>
+
+        <!-- Cột phải: Widget "Các khoản chi lớn nhất" giảm dần -->
+        <article class="card analytics-card top-expenses-widget">
+          <div class="card-header widget-header-controls">
+            <div>
+              <h3 class="card-title">Các Khoản Chi Trọng Điểm Lớn Nhất</h3>
+              <span class="card-subtitle">Sắp xếp theo giá trị giảm dần</span>
+            </div>
+            <!-- Bộ chọn số lượng hiển thị (Top 3, 5, 10) -->
+            <div class="widget-control-group">
+              <label for="top-expenses-limit-select" class="control-label-sm">Hiển thị:</label>
+              <select id="top-expenses-limit-select" class="form-control-sm">
+                <option value="3">Top 3</option>
+                <option value="5" selected>Top 5</option>
+                <option value="10">Top 10</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="ranked-expense-list" id="top-expenses-list">
+              <!-- Nội dung nạp động bằng JavaScript thuần -->
+              <li class="ranked-item-placeholder">Đang tải và tính toán xếp hạng chi phí...</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky" data-filter="Chi">Tra cứu chi tiết toàn bộ sổ chi phí &rarr;</button>
+        </article>
+
+      </div>
+
+      <!-- Khối 3 thẻ bổ trợ phân tích dòng tiền - CSS Grid bằng nhau -->
+      <div class="card-grid auxiliary-grid">
+        
+        <!-- Thẻ 1: Cơ cấu chi theo danh mục -->
+        <article class="card aux-card">
+          <div class="card-header">
+            <h3 class="card-title">Cơ Cấu Chi Theo Hạng Mục</h3>
+            <span class="card-tag">Phân bổ chi phí</span>
+          </div>
+          <div class="card-body">
+            <div class="category-bars-list" id="category-bars-container">
+              <!-- Nạp động qua JS -->
+              <p class="text-muted">Đang phân tích cơ cấu chi tiêu...</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky">Xem danh mục &rarr;</button>
+        </article>
+
+        <!-- Thẻ 2: Cảnh báo ngân sách & Thanh khoản -->
+        <article class="card aux-card">
+          <div class="card-header">
+            <h3 class="card-title">Kiểm Soát An Toàn Quỹ</h3>
+            <span class="card-tag" id="liquidity-tag">Đạt chuẩn</span>
+          </div>
+          <div class="card-body">
+            <div class="liquidity-content">
+              <p class="liquidity-statement" id="liquidity-statement">Quỹ dự phòng duy trì số dư khả dụng đảm bảo cho ít nhất 3 tháng vận hành liên tục.</p>
+              <ul class="liquidity-checklist">
+                <li>&check; Không có khoản nợ nhà cung cấp quá hạn.</li>
+                <li>&check; Dòng tiền thuần từ kinh doanh đang dương.</li>
+                <li>&check; Ngưỡng chi phí nhân sự nằm trong hạn mức 50%.</li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="phieu-thu-chi">Đối soát quỹ &rarr;</button>
+        </article>
+
+        <!-- Thẻ 3: Thao tác nhanh nghiệp vụ -->
+        <article class="card aux-card quick-actions-card">
+          <div class="card-header">
+            <h3 class="card-title">Thao Tác Nhanh Dòng Tiền</h3>
+            <span class="card-tag">Lối tắt</span>
+          </div>
+          <div class="card-body">
+            <div class="quick-action-btns">
+              <button type="button" class="btn btn-primary quick-action-item" data-target="phieu-thu-chi">
+                <span>&plus; Lập phiếu thu tiền mới</span>
+              </button>
+              <button type="button" class="btn btn-secondary quick-action-item" data-target="phieu-thu-chi">
+                <span>&minus; Lập phiếu chi tiền mặt/CK</span>
+              </button>
+              <button type="button" class="btn btn-secondary quick-action-item" data-target="nhat-ky">
+                <span>&#128196; Xuất sổ nhật ký thu chi</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="text-muted">Ghi nhận tức thì vào sổ cái tài chính</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---------------------------------------- -->
+    <!-- PHÂN HỆ 2: NHẬT KÝ GIAO DỊCH (SỔ TÀI CHÍNH)-->
+    <!-- ---------------------------------------- -->
+    <section id="nhat-ky" class="content-section" aria-labelledby="section-title-nhat-ky">
+      <header class="section-header">
+        <h2 id="section-title-nhat-ky" class="section-title">Nhật Ký Giao Dịch Thu &amp; Chi Nội Bộ</h2>
+        <p class="section-desc">Toàn văn sổ nhật ký kiểm soát dòng tiền, phân loại danh mục, đối soát số tiền và tình trạng chứng từ kế toán số. Dữ liệu tự động lưu trữ trên trình duyệt.</p>
+      </header>
+
+      <!-- Thanh công cụ lọc dữ liệu đa chiều (Date range, Loại, Danh mục, Từ khóa) -->
+      <div class="filter-panel card">
+        <form id="transaction-filter-form" class="filter-form">
+          
+          <!-- Thanh phím tắt mốc thời gian nhanh (Presets) -->
+          <div class="filter-presets-row">
+            <span class="filter-preset-label">Mốc nhanh:</span>
+            <div class="preset-buttons-group">
+              <button type="button" class="btn-preset is-active" data-date-preset="ALL">Tất cả thời gian</button>
+              <button type="button" class="btn-preset" data-date-preset="TODAY">Hôm nay</button>
+              <button type="button" class="btn-preset" data-date-preset="7DAYS">7 ngày gần đây</button>
+              <button type="button" class="btn-preset" data-date-preset="THIS_MONTH">Tháng này</button>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            
+            <!-- Lọc theo loại giao dịch -->
+            <div class="form-group">
+              <label for="filter-type" class="form-label">1. Loại Nghiệp Vụ</label>
+              <select id="filter-type" class="form-control">
+                <option value="ALL">Tất cả nghiệp vụ (Thu &amp; Chi)</option>
+                <option value="Thu">Chỉ xem Khoản Thu (+)</option>
+                <option value="Chi">Chỉ xem Khoản Chi (&minus;)</option>
+              </select>
+            </div>
+
+            <!-- Lọc theo hạng mục chi tiết -->
+            <div class="form-group">
+              <label for="filter-category" class="form-label">2. Hạng Mục Kế Toán</label>
+              <select id="filter-category" class="form-control">
+                <option value="ALL">Tất cả hạng mục</option>
+                <optgroup label="Nguồn Thu">
+                  <option value="Doanh thu dịch vụ">Doanh thu dịch vụ</option>
+                  <option value="Lãi tiền gửi & Đầu tư">Lãi tiền gửi &amp; Đầu tư</option>
+                  <option value="Thu hoàn ứng & Khác">Thu hoàn ứng &amp; Khác</option>
+                </optgroup>
+                <optgroup label="Khoản Chi Phí">
+                  <option value="Lương & Phúc lợi">Lương &amp; Phúc lợi</option>
+                  <option value="Thuê văn phòng & Cơ sở">Thuê văn phòng &amp; Cơ sở</option>
+                  <option value="Hạ tầng Cloud & Bản quyền">Hạ tầng Cloud &amp; Bản quyền</option>
+                  <option value="Công tác phí & Sự kiện">Công tác phí &amp; Sự kiện</option>
+                  <option value="Văn phòng phẩm & Tiện ích">Văn phòng phẩm &amp; Tiện ích</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Khoảng thời gian từ ngày -->
+            <div class="form-group">
+              <label for="filter-start-date" class="form-label">3. Từ Ngày</label>
+              <input type="date" id="filter-start-date" class="form-control">
+            </div>
+
+            <!-- Khoảng thời gian đến ngày -->
+            <div class="form-group">
+              <label for="filter-end-date" class="form-label">4. Đến Ngày</label>
+              <input type="date" id="filter-end-date" class="form-control">
+            </div>
+
+            <!-- Tìm kiếm từ khóa diễn giải / đối tác / mã phiếu -->
+            <div class="form-group filter-group-search">
+              <label for="filter-keyword" class="form-label">5. Tìm Kiếm Diễn Giải / Đối Tác / Mã Phiếu</label>
+              <input type="text" id="filter-keyword" class="form-control" placeholder="Nhập mã chứng từ (PT-..., PC-...), tên đối tác hoặc nội dung chi...">
+            </div>
+
+          </div>
+
+          <!-- Thanh hành động của bộ lọc & chỉ số kết quả tức thời -->
+          <div class="filter-actions">
+            <div class="filter-buttons-left">
+              <button type="button" id="btn-reset-filter" class="btn btn-secondary">
+                <svg class="btn-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <polyline points="23 20 23 14 17 14"></polyline>
+                  <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+                </svg>
+                <span>Đặt lại bộ lọc</span>
+              </button>
+              <button type="button" id="btn-restore-seed" class="btn btn-secondary btn-restore" title="Khôi phục lại bộ dữ liệu chứng từ mẫu ban đầu">
+                <span>Khôi phục dữ liệu gốc</span>
+              </button>
+            </div>
+            <div class="filter-status-block">
+              <span class="filter-status-text" id="filter-results-count">Hiển thị 0 giao dịch</span>
+              <span class="filter-metrics-chip" id="filter-metrics-summary"></span>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Bảng số liệu giao dịch chuẩn ngữ nghĩa, hỗ trợ cuộn responsive -->
+      <div class="table-container card">
+        <table class="data-table" id="transactions-table">
+          <caption>
+            <span>Danh Sách Chứng Từ &amp; Nghiệp Vụ Thu Chi Nội Bộ</span>
+            <span class="table-caption-sub">&bull; Đồng bộ lưu trữ trình duyệt (localStorage)</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-code">Mã Phiếu</th>
+              <th scope="col" class="col-date">Ngày Lập</th>
+              <th scope="col" class="col-type text-center">Nghiệp Vụ</th>
+              <th scope="col" class="col-category">Hạng Mục</th>
+              <th scope="col" class="col-desc">Nội Dung Diễn Giải</th>
+              <th scope="col" class="col-party">Đối Tác / Người Nộp-Nhận</th>
+              <th scope="col" class="col-amount text-right">Số Tiền (VNĐ)</th>
+              <th scope="col" class="col-method text-center">Hình Thức</th>
+              <th scope="col" class="col-action text-center">Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-table-body">
+            <!-- Nội dung nạp động bằng JavaScript -->
+            <tr>
+              <td colspan="9" class="text-center empty-state-cell">Chưa có giao dịch hoặc đang nạp cơ sở dữ liệu...</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="table-summary-row row-summary-income">
+              <td colspan="6" class="text-right font-bold">Tổng Khoản Thu Trong Bộ Lọc:</td>
+              <td colspan="3" class="text-right font-bold text-income" id="table-filtered-income">+0 ₫</td>
+            </tr>
+            <tr class="table-summary-row row-summary-expense">
+              <td colspan="6" class="text-right font-bold">Tổng Khoản Chi Trong Bộ Lọc:</td>
+              <td colspan="3" class="text-right font-bold text-expense" id="table-filtered-expense">-0 ₫</td>
+            </tr>
+            <tr class="table-summary-row row-summary-net">
+              <td colspan="6" class="text-right font-bold">Chênh Lệch Dòng Tiền Lọc Thuần:</td>
+              <td colspan="3" class="text-right font-bold" id="table-filtered-total">0 ₫</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------- -->
+    <!-- PHÂN HỆ 3: LẬP PHIẾU THU / PHIẾU CHI MỚI   -->
+    <!-- ---------------------------------------- -->
+    <section id="phieu-thu-chi" class="content-section" aria-labelledby="section-title-phieu-thu-chi">
+      <header class="section-header">
+        <h2 id="section-title-phieu-thu-chi" class="section-title">Lập Phiếu Thu / Chi Tiền Tệ Mới</h2>
+        <p class="section-desc">Ghi nhận các nghiệp vụ dòng tiền phát sinh thực tế vào sổ sách kế toán. Vui lòng nhập thông tin chính xác theo chuẩn chứng từ kế toán.</p>
+      </header>
+
+      <div class="form-layout-grid">
+        
+        <!-- Form nhập liệu chính -->
+        <article class="card form-card">
+          <div class="card-header">
+            <h3 class="card-title">Mẫu Nhập Liệu Chứng Từ Thu Chi</h3>
+            <span class="card-subtitle">(*) Trường thông tin bắt buộc phải nhập</span>
+          </div>
+
+          <!-- Thông báo phản hồi sau khi lưu -->
+          <div id="form-alert-message" class="form-alert is-hidden" role="alert"></div>
+
+          <form id="voucher-form" class="voucher-form" novalidate>
+            
+            <!-- Chọn loại nghiệp vụ: Thu hoặc Chi -->
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">1. Loại Nghiệp Vụ Phát Sinh (*)</legend>
+              <div class="radio-group-container">
+                <label class="radio-label radio-income">
+                  <input type="radio" name="voucherType" value="Thu" checked>
+                  <span class="radio-custom"></span>
+                  <span class="radio-text"><strong>Phiếu Thu (+)</strong> — Tiền nộp vào quỹ nội bộ hoặc tài khoản ngân hàng</span>
+                </label>
+                <label class="radio-label radio-expense">
+                  <input type="radio" name="voucherType" value="Chi">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text"><strong>Phiếu Chi (&minus;)</strong> — Rút tiền quỹ chi trả vận hành, lương, mặt bằng</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Hạng mục & Ngày lập -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="voucher-category" class="form-label">2. Hạng Mục Thu Chi (*) </label>
+                <select id="voucher-category" class="form-control" required>
+                  <option value="" disabled selected>-- Chọn hạng mục tương ứng --</option>
+                  <optgroup label="Nguồn Thu">
+                    <option value="Doanh thu dịch vụ">Doanh thu dịch vụ</option>
+                    <option value="Lãi tiền gửi & Đầu tư">Lãi tiền gửi & Đầu tư</option>
+                    <option value="Thu hoàn ứng & Khác">Thu hoàn ứng & Khác</option>
+                  </optgroup>
+                  <optgroup label="Khoản Chi">
+                    <option value="Lương & Phúc lợi">Lương & Phúc lợi</option>
+                    <option value="Thuê văn phòng & Cơ sở">Thuê văn phòng & Cơ sở</option>
+                    <option value="Hạ tầng Cloud & Bản quyền">Hạ tầng Cloud & Bản quyền</option>
+                    <option value="Công tác phí & Sự kiện">Công tác phí & Sự kiện</option>
+                    <option value="Văn phòng phẩm & Tiện ích">Văn phòng phẩm & Tiện ích</option>
+                  </optgroup>
+                </select>
+                <span class="field-error-msg" id="error-category"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="voucher-date" class="form-label">3. Ngày Phát Sinh Chứng Từ (*) </label>
+                <input type="date" id="voucher-date" class="form-control" required>
+                <span class="field-error-msg" id="error-date"></span>
+              </div>
+            </div>
+
+            <!-- Số tiền & Phương thức thanh toán -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="voucher-amount" class="form-label">4. Số Tiền Giao Dịch (VNĐ) (*) </label>
+                <input type="number" id="voucher-amount" class="form-control" placeholder="Ví dụ: 15000000" min="1000" step="1000" required>
+                <div class="amount-live-preview" id="amount-live-preview">Quy đổi: 0 VNĐ</div>
+                <span class="field-error-msg" id="error-amount"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="voucher-method" class="form-label">5. Hình Thức Thanh Toán (*) </label>
+                <select id="voucher-method" class="form-control" required>
+                  <option value="Chuyển khoản">Chuyển khoản ngân hàng (E-Banking)</option>
+                  <option value="Tiền mặt">Tiền mặt tại quỹ (Cash)</option>
+                </select>
+                <span class="field-error-msg" id="error-method"></span>
+              </div>
+            </div>
+
+            <!-- Đối tác và Người thực hiện -->
+            <div class="form-group">
+              <label for="voucher-party" class="form-label">6. Người Nộp / Người Nhận / Đơn Vị Đối Tác (*) </label>
+              <input type="text" id="voucher-party" class="form-control" placeholder="Nhập tên nhân viên, phòng ban hoặc đối tác cung cấp dịch vụ..." required>
+              <span class="field-error-msg" id="error-party"></span>
+            </div>
+
+            <!-- Diễn giải chi tiết -->
+            <div class="form-group">
+              <label for="voucher-desc" class="form-label">7. Nội Dung Diễn Giải Chi Tiết (*) </label>
+              <textarea id="voucher-desc" class="form-control form-textarea" rows="3" placeholder="Ghi rõ lý do chi, số hóa đơn chứng từ kèm theo hoặc hợp đồng kinh tế..." required></textarea>
+              <span class="field-error-msg" id="error-desc"></span>
+            </div>
+
+            <!-- Nút hành động của Form -->
+            <div class="form-actions-bar">
+              <button type="submit" class="btn btn-primary" id="btn-submit-voucher">Lưu &amp; Cập Nhật Dòng Tiền</button>
+              <button type="reset" class="btn btn-secondary" id="btn-reset-voucher">Làm mới biểu mẫu</button>
+            </div>
+
+          </form>
+        </article>
+
+        <!-- Thẻ thông tin bên lề: Hướng dẫn nghiệp vụ & Cảnh báo kiểm toán -->
+        <div class="form-sidebar-grid">
+          
+          <article class="card side-info-card">
+            <div class="card-header">
+              <h3 class="card-title">Quy Định Kiểm Toán Nội Bộ</h3>
+              <span class="card-tag">Bắt buộc</span>
+            </div>
+            <div class="card-body">
+              <ul class="compliance-list">
+                <li>Mọi khoản chi trên <strong>20.000.000 ₫</strong> bắt buộc phải thanh toán bằng hình thức chuyển khoản qua tài khoản công ty.</li>
+                <li>Phiếu chi công tác phí phải đính kèm vé máy bay, hóa đơn điện tử VAT hợp lệ trong vòng 07 ngày làm việc.</li>
+                <li>Dữ liệu sau khi nhập sẽ tự động ghi sổ cái và cập nhật lại biểu đồ tỷ lệ thanh khoản tức thời.</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span class="text-muted">Bộ phận Kiểm soát Tài chính Doanh nghiệp</span>
+            </div>
+          </article>
+
+          <article class="card side-info-card vision-card">
+            <div class="card-header">
+              <h3 class="card-title">Tầm Nhìn Nâng Cấp Hệ Thống</h3>
+              <span class="card-tag">Giai đoạn tiếp theo</span>
+            </div>
+            <div class="card-body">
+              <p class="card-desc">Sẵn sàng tích hợp cổng kết nối E-Banking API đối soát tự động theo chuẩn Open Banking, đồng thời trích xuất file XML nộp tờ khai báo cáo thuế VAT điện tử cho cơ quan thuế.</p>
+            </div>
+            <button type="button" class="btn btn-secondary card-btn" data-target="tong-quan">&larr; Trở về Trang Tổng Quan</button>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---------------------------------------- -->
+    <!-- PHÂN HỆ 4: BÁO CÁO DÒNG TIỀN / TỔNG HỢP   -->
+    <!-- ---------------------------------------- -->
+    <section id="bao-cao" class="content-section" aria-labelledby="section-title-bao-cao">
+      <header class="section-header">
+        <h2 id="section-title-bao-cao" class="section-title">Báo Cáo Dòng Tiền &amp; Bảng Tổng Hợp Tài Chính</h2>
+        <p class="section-desc">Phân tích chuyên sâu lưu chuyển tiền tệ thuần (Cash Flow), hiệu suất thu chi và cơ cấu tỷ trọng hạng mục theo từng kỳ kế toán.</p>
+      </header>
+
+      <!-- 1. Bộ lọc kỳ báo cáo -->
+      <div class="filter-panel card report-filter-card">
+        <div class="report-filter-bar">
+          <div class="report-filter-left">
+            <label for="report-period-select" class="form-label">Chọn Kỳ Kế Toán Tổng Hợp:</label>
+            <select id="report-period-select" class="form-control report-select">
+              <option value="CURRENT_MONTH" selected>Tháng hiện hành (Tháng 11/2026)</option>
+              <option value="PREV_MONTH">Tháng trước (Tháng 10/2026)</option>
+              <option value="Q4_2026">Quý 4/2026 (Tháng 10 - 12)</option>
+              <option value="YEAR_2026">Cả năm 2026</option>
+              <option value="ALL">Toàn bộ dữ liệu sổ sách (Lũy kế)</option>
+              <option value="CUSTOM">Tùy chọn khoảng ngày...</option>
+            </select>
+          </div>
+          
+          <!-- Khung chọn tùy chỉnh ngày khi chọn CUSTOM -->
+          <div class="report-custom-dates is-hidden" id="report-custom-dates">
+            <div class="form-group-custom">
+              <label for="report-from-date" class="control-label-sm">Từ ngày:</label>
+              <input type="date" id="report-from-date" class="form-control form-control-sm">
+            </div>
+            <div class="form-group-custom">
+              <label for="report-to-date" class="control-label-sm">Đến ngày:</label>
+              <input type="date" id="report-to-date" class="form-control form-control-sm">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-apply-report-dates">Áp dụng</button>
+          </div>
+
+          <div class="report-filter-actions">
+            <button type="button" class="btn btn-secondary" id="btn-refresh-report">
+              <svg class="btn-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Làm mới số liệu</span>
+            </button>
+            <span class="report-period-badge" id="report-active-period-label">Kỳ: Tháng 11/2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Nhóm 4 thẻ chỉ số tổng hợp dòng tiền - CSS Grid bằng kích thước -->
+      <div class="card-grid report-metrics-grid">
+        
+        <!-- Thẻ 1: Tổng thu kỳ báo cáo -->
+        <article class="card metric-card income-card">
+          <div class="card-header">
+            <span class="card-tag card-tag-income">Nguồn thu trong kỳ</span>
+            <svg class="metric-icon icon-income" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Tổng Thu Kỳ Báo Cáo</h3>
+            <p class="metric-value text-income" id="rep-total-income">+0 ₫</p>
+            <p class="card-note" id="rep-income-note">Tổng doanh thu và dòng tiền vào ghi nhận trong kỳ kế toán.</p>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky" data-filter="Thu">Chi tiết khoản thu &rarr;</button>
+        </article>
+
+        <!-- Thẻ 2: Tổng chi kỳ báo cáo -->
+        <article class="card metric-card expense-card">
+          <div class="card-header">
+            <span class="card-tag card-tag-expense">Chi phí trong kỳ</span>
+            <svg class="metric-icon icon-expense" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Tổng Chi Kỳ Báo Cáo</h3>
+            <p class="metric-value text-expense" id="rep-total-expense">-0 ₫</p>
+            <p class="card-note" id="rep-expense-note">Tổng ngân sách chi phí vận hành đã giải ngân trong kỳ.</p>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="nhat-ky" data-filter="Chi">Chi tiết khoản chi &rarr;</button>
+        </article>
+
+        <!-- Thẻ 3: Dòng tiền ròng (Net Cash Flow) -->
+        <article class="card metric-card balance-card">
+          <div class="card-header">
+            <span class="card-tag" id="rep-net-tag">Dòng tiền ròng</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Dòng Tiền Ròng (Net Cash Flow)</h3>
+            <p class="metric-value font-bold" id="rep-net-cashflow">0 ₫</p>
+            <p class="card-note" id="rep-net-note">Chênh lệch dòng tiền thuần: Tổng thu trừ Tổng chi thực tế.</p>
+          </div>
+          <button type="button" class="btn btn-secondary card-btn" data-target="tong-quan">Đối soát quỹ tổng &rarr;</button>
+        </article>
+
+        <!-- Thẻ 4: Tỷ lệ tích lũy ròng -->
+        <article class="card metric-card ratio-card">
+          <div class="card-header">
+            <span class="card-tag">Tỷ suất tích lũy</span>
+            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Tỷ Lệ Tích Lũy Ròng</h3>
+            <p class="metric-value font-bold" id="rep-margin-ratio">0.0%</p>
+            <p class="card-note" id="rep-margin-note">Tỷ lệ thặng dư dòng tiền trên tổng doanh thu tạo ra trong kỳ.</p>
+          </div>
+          <button type="button" class="btn btn-primary card-btn" data-target="phieu-thu-chi">Thêm chứng từ mới &plus;</button>
+        </article>
+
+      </div>
+
+      <!-- 3. Khu vực tổng hợp đồ họa: Biểu đồ Donut cân đối + Cơ cấu chi theo danh mục -->
+      <div class="analytics-layout report-analytics-layout">
+        
+        <!-- Cột trái: Tỷ trọng nguồn thu và chi phí -->
+        <article class="card analytics-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Cân Đối Nguồn Vốn Trong Kỳ</h3>
+              <span class="card-subtitle">Biểu đồ Donut SVG thuần &bull; Tự động tính toán</span>
+            </div>
+            <span class="card-tag" id="rep-chart-tag">Cân đối</span>
+          </div>
+          <div class="card-body chart-body">
+            <div class="chart-wrapper">
+              <svg class="donut-chart-svg" viewBox="0 0 42 42" role="img" aria-label="Biểu đồ tỷ lệ phân bổ thu và chi của kỳ báo cáo">
+                <circle class="donut-bg" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
+                <circle id="rep-donut-income" class="donut-segment donut-segment-income" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#166534" stroke-width="5" stroke-dasharray="50 50" stroke-dashoffset="25"></circle>
+                <circle id="rep-donut-expense" class="donut-segment donut-segment-expense" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#991b1b" stroke-width="5" stroke-dasharray="50 50" stroke-dashoffset="75"></circle>
+              </svg>
+              <div class="chart-center-label">
+                <span class="center-title">Biên dòng tiền</span>
+                <span class="center-value" id="rep-center-margin">0%</span>
+              </div>
+            </div>
+            
+            <ul class="chart-legend-list">
+              <li class="legend-item">
+                <span class="legend-color-dot dot-income"></span>
+                <span class="legend-name">Thu trong kỳ:</span>
+                <strong class="legend-val text-income" id="rep-legend-income">+0 ₫ (0%)</strong>
+              </li>
+              <li class="legend-item">
+                <span class="legend-color-dot dot-expense"></span>
+                <span class="legend-name">Chi trong kỳ:</span>
+                <strong class="legend-val text-expense" id="rep-legend-expense">-0 ₫ (0%)</strong>
+              </li>
+              <li class="legend-item legend-item-net">
+                <span class="legend-color-dot dot-balance"></span>
+                <span class="legend-name">Dòng tiền thuần:</span>
+                <strong class="legend-val" id="rep-legend-net">0 ₫</strong>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <p class="chart-tip">Biểu đồ thể hiện trực quan tỷ trọng đối ứng giữa tổng thu và tổng chi trong kỳ báo cáo.</p>
+          </div>
+        </article>
+
+        <!-- Cột phải: Top Hạng mục chi phí chiếm tỷ trọng cao nhất kỳ -->
+        <article class="card analytics-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Phân Bổ Chi Phí Theo Hạng Mục</h3>
+              <span class="card-subtitle">Biểu đồ thanh tỷ trọng thuần CSS</span>
+            </div>
+            <span class="card-tag">Tỷ trọng chi</span>
+          </div>
+          <div class="card-body">
+            <div class="category-bars-list" id="rep-category-bars">
+              <p class="text-muted">Đang tính toán cơ cấu chi tiêu trong kỳ...</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <p class="chart-tip">Tỷ trọng thể hiện phần trăm của từng hạng mục chi phí so với tổng số tiền đã chi trả trong kỳ báo cáo.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 4. Bảng tổng hợp chi tiết theo danh mục kế toán -->
+      <div class="table-container card">
+        <table class="data-table" id="report-category-table">
+          <caption>
+            <span>Bảng Tổng Hợp Dòng Tiền &amp; Tỷ Trọng Theo Từng Hạng Mục Kế Toán</span>
+            <span class="table-caption-sub">&bull; Số liệu kỳ báo cáo được lọc</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="col-stt text-center">STT</th>
+              <th scope="col" class="col-cat-name">Hạng Mục Kế Toán</th>
+              <th scope="col" class="col-cat-type text-center">Tính Chất</th>
+              <th scope="col" class="col-cat-count text-center">Số Giao Dịch</th>
+              <th scope="col" class="col-cat-amount text-right">Tổng Phát Sinh (VNĐ)</th>
+              <th scope="col" class="col-cat-share text-center">Tỷ Trọng (%)</th>
+              <th scope="col" class="col-cat-bar">Mức Độ Phân Bổ</th>
+            </tr>
+          </thead>
+          <tbody id="report-category-tbody">
+            <!-- Nạp động qua JavaScript -->
+            <tr>
+              <td colspan="7" class="text-center empty-state-cell">Chưa có phát sinh số liệu trong kỳ kế toán đã chọn.</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="table-summary-row row-summary-income">
+              <td colspan="4" class="text-right font-bold">Tổng Phát Sinh Thu Trong Kỳ:</td>
+              <td class="text-right font-bold text-income" id="rep-tfoot-income">+0 ₫</td>
+              <td colspan="2" class="text-center font-bold">100% Thu</td>
+            </tr>
+            <tr class="table-summary-row row-summary-expense">
+              <td colspan="4" class="text-right font-bold">Tổng Phát Sinh Chi Trong Kỳ:</td>
+              <td class="text-right font-bold text-expense" id="rep-tfoot-expense">-0 ₫</td>
+              <td colspan="2" class="text-center font-bold">100% Chi</td>
+            </tr>
+            <tr class="table-summary-row row-summary-net">
+              <td colspan="4" class="text-right font-bold">Dòng Tiền Thuần (Lưu Chuyển Ròng):</td>
+              <td class="text-right font-bold" id="rep-tfoot-net">0 ₫</td>
+              <td colspan="2" class="text-center font-bold" id="rep-tfoot-margin">0.0% Biên</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 3. FOOTER HỆ THỐNG                         -->
+  <!-- ========================================== -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4 class="footer-heading">Hệ Thống Quản Lý Tài Chính &amp; Thu Chi Nội Bộ (Internal Finance)</h4>
+        <p class="footer-text">Nền tảng kiểm soát nguồn vốn, tự động hóa quản lý dòng tiền (Cash Flow) và chuẩn hóa chứng từ kế toán số.</p>
+      </div>
+      <div class="footer-col footer-col-links">
+        <h4 class="footer-heading">Phân Hệ Chức Năng</h4>
+        <ul class="footer-nav">
+          <li><a href="#tong-quan" class="footer-link" data-view="tong-quan">Tổng Quan Tài Chính</a></li>
+          <li><a href="#nhat-ky" class="footer-link" data-view="nhat-ky">Nhật Ký Giao Dịch</a></li>
+          <li><a href="#phieu-thu-chi" class="footer-link" data-view="phieu-thu-chi">Phiếu Thu / Chi</a></li>
+          <li><a href="#bao-cao" class="footer-link" data-view="bao-cao">Báo Cáo Dòng Tiền</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Bảo Mật &amp; Kiểm Soát</h4>
+        <p class="footer-text">Hệ thống tuân thủ chuẩn kế toán nội bộ. Mọi nghiệp vụ đều được ghi nhận dấu thời gian và lưu vết kiểm toán.</p>
+        <p class="footer-copyright">&copy; 2026 Internal Finance System. Toàn quyền bảo lưu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tệp kịch bản JavaScript thuần -->
+  <script src="script.js"></script>
+</body>
+</html>
+
